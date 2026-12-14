@@ -1,0 +1,29 @@
+# The existence of Michael spaces is independent of ZFC
+
+**[Gabriel Fernandes](mailto:fernandes@icmc.usp.br)** · **[Renan Maneli Mezabarba](mailto:rmmezabarba@uesc.br)**
+
+[Read the manuscript](michael.pdf) · [LaTeX source](michael.tex) · [Lean certificate](certificado-lean-michael.zip)
+
+**Working draft, December 2026.**
+
+Recall that a **Michael space** is a regular Lindelöf space $X$ such that the product $X \times \mathbb{P}$ is not Lindelöf, where $\mathbb{P}$ denotes the space of irrational numbers.
+
+**Michael’s problem** asks whether the existence of a Michael space can be proved in ZFC.
+
+Michael constructed such a space under CH. We construct a forcing extension in which $X \times \mathbb{P}$ is Lindelöf for every Lindelöf space $X$, without any separation assumptions.
+
+For a short route through the argument, start with [the two compact sets](michael.tex#L116), then skip to [the iteration](michael.tex#L1166). The first forcing puts a restriction on any possible rank. The second produces a compact set on which that restriction conflicts with countable capture. The middle sections give the [selection arguments](michael.tex#L336) and the constructions of the [first](michael.tex#L444) and [second](michael.tex#L815) forcings. The [appendix](michael.tex#L1538) covers preservation and the iteration details.
+
+## How we got here
+
+For several weeks, Astra 6 and then Astra 6.2 worked with Fable on Michael’s problem. They obtained some partial results and a few others only tangentially related to the problem. None answered the question. We kept going because our goal was to prove in ZFC that a Michael space exists or to show that its existence is independent of ZFC.
+
+As soon as Astra 6.3 became available, we gave it the earlier work. After about twelve hours, it produced the proposed proof of independence presented here. The AI contribution included both the mathematical argument and the drafting of the paper.
+
+## Why GitHub before arXiv?
+
+We think the argument is ready for other people to read. Before submitting the paper to arXiv, we plan to simplify the proof where we can and make the exposition easier to follow. We will also substantially expand the bibliography and take particular care to cite earlier work accurately and give proper credit.
+
+## Building the paper
+
+Run `pdflatex -halt-on-error michael.tex` twice from the repository root. The references are included in the source. The PDF linked above is the checked-in reading copy. For the PDF built from a particular commit, open its successful Actions run and download the `michael` artifact.

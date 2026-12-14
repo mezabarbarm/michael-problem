@@ -1,0 +1,1825 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\hypersetup{pdfauthor={Gabriel Fernandes and Renan Maneli Mezabarba},pdftitle={The existence of Michael spaces is independent of ZFC}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\B}{\omega^\omega}
+\newcommand{\Mon}{\mathrm{Mon}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\ls}{\leq^*}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\kk}{\kappa}
+\newcommand{\lo}{\mathord{\downarrow}^{*}}
+
+\newcommand{\Cant}{2^\omega}
+\newcommand{\QQ}{\mathbb S}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\X}{\mathcal X}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\Seq}{\omega^{<\omega}}
+\title{The existence of Michael spaces is independent of ZFC}
+\author{Gabriel Fernandes\thanks{Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo, São Carlos, SP 13566-590, Brazil. \href{mailto:fernandes@icmc.usp.br}{\texttt{fernandes@icmc.usp.br}}. Supported in part by the São Paulo Research Foundation (FAPESP), grant~2025/09425-1.}
+\and Renan Maneli Mezabarba\thanks{Department of Exact Sciences, State University of Santa Cruz, Ilhéus, BA, Brazil. \href{mailto:rmmezabarba@uesc.br}{\texttt{rmmezabarba@uesc.br}}}}\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+We give a consistency proof for the nonexistence of Michael
+spaces. Starting from $\mathsf{CH}$, we use a countable support
+iteration of lottery sums. At each stage the generic filter
+selects one of two proper forcings with the Laver property.
+The compact sets they add rule out the ranks associated with
+Michael spaces.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Recall that Michael's problem asks whether $\mathsf{ZFC}$ proves
+the existence of a regular Lindelöf space whose product with the
+space of irrationals is not Lindelöf
+\cite[p.~190, Problem~329]{Rudin}. In 1963 Michael~\cite[footnote~4]{Michael}
+announced that under $\mathsf{CH}$ there is a hereditarily
+paracompact Lindelöf space whose product with the irrationals is
+nonnormal. In 1971 he gave the proof and asked to what extent his
+examples required $\mathsf{CH}$
+\cite[Example~3.2(c)--(d) and Question~7.1]{Michael71}.
+
+Michael's example is an uncountable Lindelöf subspace of the
+Michael line containing the rationals. Such a subspace exists
+exactly when $\bb=\aleph_1$ \cite[Theorem~10.2 and Remark~10.5]{vanDouwen}.
+Lawrence~\cite{Lawrence} obtained the same criterion for the
+existence of a concentrated Michael space in the sense of
+\cite[p.~190]{Rudin}. Alster~\cite{Alster} constructed a Michael
+space under Martin's axiom, thus allowing $\bb>\aleph_1$.
+Moore~\cite[Theorems~2.2 and~3.2]{Moore} showed that
+$\dd=\operatorname{cov}(\mathcal M)$ suffices, where
+$\operatorname{cov}(\mathcal M)$ is the covering number of the
+meager ideal, and also constructed a model with a Michael space
+in which $\operatorname{cov}(\mathcal M)<\bb<\dd$.
+
+Of particular interest here is the case $\bb=\dd$.
+Martínez-Celis~\cite{MartinezCelis} showed that this equality
+suffices in the presence of a selective ultrafilter. In the Laver
+model there are no selective ultrafilters
+\cite[Theorem~5]{Miller}, yet the preprint
+\cite[Theorem~1.1 and Section~6]{Jones} gives a construction of
+a Michael space in that model. We prove that $\bb=\dd$ alone does not
+suffice. In our forcing extension, as in the Laver model,
+$\bb=\dd=\cc=\aleph_2$, but the product of every Lindelöf
+space with the irrationals is Lindelöf.
+
+Our starting point is Moore's analysis of open covers of the
+product \cite[Section~1]{Moore}. A Michael space in our extension
+would yield a cofinal rank $r:\B\to\omega_2$, monotone for eventual
+domination, such that each compact set has a countable subset
+with the same supremum of ranks. We use a countable support
+iteration of lottery sums of two forcings. The compact sets added
+by the first constrain $r$ as follows. For each nondecreasing
+$a\in\B$ with $a\ge\id$ we can choose intervals $[n,q_a(n)]$ so
+that every nondecreasing function of sufficiently high rank exceeds
+$a$ somewhere in all but finitely many of these intervals.
+At a suitable stage $\delta$ of cofinality $\omega_1$, the second
+forcing adds a compact set $K$ of nondecreasing functions which
+together dominate all earlier functions. By reflection,
+$\sup r[K]\ge\delta$. Yet each member of $K$ is bounded by some
+earlier $a$ throughout infinitely many of the corresponding
+intervals. By the choice of $\delta$, the rank threshold for each
+such $a$ is below $\delta$. Thus $r[K]\subseteq\delta$ and no
+countable subset of $K$ can have the same supremum of ranks as $K$.
+
+Section~1 gives the reduction to ranks and states the two forcing
+theorems. Section~\ref{selection} supplies the selection lemmas used
+in the constructions of Sections~\ref{first} and~\ref{secondposet}.
+In Section~\ref{model} we carry out the iteration, prove independence
+and compare our model with the Laver model. Section~\ref{lean}
+describes the Lean formalization. Appendix~A establishes the
+chain condition and the bounds on the continuum used in Section~\ref{model}.
+
+\section{The two compact sets}
+
+Let $B=\B$ with the product topology. A \emph{Michael space} is a
+Lindelöf space $X$ such that $X\times B$ is not Lindelöf. We use
+$B$ in place of the irrationals, which are homeomorphic to $B$.
+We do not assume any separation axiom in the nonexistence result.
+
+For $x,y\in B$ and $A\subseteq B$, put
+\[
+\begin{aligned}
+ x\le y &\iff (\forall n<\omega)\ x(n)\le y(n),\\
+ x\ls y &\iff (\exists m<\omega)(\forall n\ge m)\ x(n)\le y(n),\\
+ \lo A &=\{x\in B:(\exists y\in A)\ x\ls y\},\\
+ \Mon &=\{x\in B:(\forall n<\omega)\ x(n)\le x(n+1)\}.
+\end{aligned}
+\]
+Write $\bb$ and $\dd$ for the least sizes of an unbounded and a
+dominating family in $(B,\ls)$, respectively, and $\cc=|B|$.
+
+\begin{thm}\label{headline}
+Assume $\mathsf{CH}$. There is a cardinal-preserving forcing
+which forces $\bb=\dd=\cc=\aleph_2$ and
+\[
+ (\forall X)\quad X\text{ is Lindelöf}
+      \ \Longrightarrow\ X\times B\text{ is Lindelöf}.
+\]
+\end{thm}
+
+We first give the form of Moore's cover argument
+\cite[Section~1]{Moore} that we need.
+
+\begin{defn}
+A \emph{rank} at an uncountable regular cardinal $\kk$ is a map
+$r:B\to\kk$ such that
+\[
+ x\ls y\ \Longrightarrow\ r(x)\le r(y),\qquad \sup r[B]=\kk,
+\]
+and for every nonempty compact $C\subseteq B$,
+\[
+ (\exists A\in[C]^{\le\aleph_0})\qquad \sup r[C]=\sup r[A]<\kk.
+\]
+\end{defn}
+
+\begin{lem}\label{top}
+If $\bb=\cc=\aleph_2$ and there is a Michael space, then there is
+a rank at $\omega_2$.
+\end{lem}
+\begin{proof}
+Let $X$ be a Michael space. Fix an open cover of $X\times B$
+without a countable subcover. Each $X\times\{x\}$ is Lindelöf,
+so the cover has a subcover of size at most $\cc\cdot\aleph_0=\cc$.
+Enumerate a subcover of least size as $(V_\xi:\xi<\lambda)$.
+Then $\lambda\in\{\omega_1,\omega_2\}$. Write
+\[
+ U_\alpha=\bigcup_{\xi<\alpha}V_\xi\quad(\alpha\le\lambda).
+\]
+
+Fix a nonempty compact $C\subseteq B$. For $m,k<\omega$ put
+\[
+ K_{m,k}=\{(x,y)\in B\times C:
+       (\forall n<m)\ x(n)\le k,\quad
+       (\forall n\ge m)\ x(n)\le y(n)\}.
+\]
+For $h(n)=\max\{y(n):y\in C\}$, the set $K_{m,k}$ is closed
+in the compact space
+\[
+ \left(\prod_n[0,\max\{k,h(n)\}]\right)\times C.
+\]
+The defining inequalities give
+\[
+ \lo C=\bigcup_{m,k<\omega}\pi_1[K_{m,k}].
+\]
+Thus $X\times\lo C$ is Lindelöf, since each
+$X\times\pi_1[K_{m,k}]$ is the product of a Lindelöf space
+and a compact space.
+
+Apply this to $C=\{x\}$. As $\cf\lambda>\omega$, we may define
+\[
+ r(x)=\min\{\alpha<\lambda:X\times\lo\{x\}\subseteq U_\alpha\}.
+\]
+If $x\ls y$, then $\lo\{x\}\subseteq\lo\{y\}$, so $r(x)\le r(y)$.
+If $\beta=\sup r[B]<\lambda$, then $X\times B\subseteq U_\beta$,
+contrary to the choice of $\lambda$.
+
+For compact $C\ne\varnothing$, choose a countable $A\subseteq C$
+by the Lindelöf property of $X\times\lo C$:
+\[
+ X\times\lo C=\bigcup_{y\in C}(X\times\lo\{y\})
+   \subseteq\bigcup_{y\in C} U_{r(y)},\qquad
+ X\times\lo C\subseteq\bigcup_{y\in A} U_{r(y)}.
+\]
+Set $\alpha=\sup r[A]<\lambda$. For every $x\in C$ we have
+\[
+ X\times\lo\{x\}\subseteq X\times\lo C\subseteq U_\alpha,
+ \qquad r(x)\le\alpha.
+\]
+Hence $\sup r[C]\le\alpha=\sup r[A]\le\sup r[C]$.
+
+Finally choose $x_\xi\in B$ with $r(x_\xi)\ge\xi$ for $\xi<\lambda$.
+If $\lambda<\bb$, some $f\in B$ bounds all $x_\xi$ for $\ls$, and
+\[
+ \lambda=\sup_{\xi<\lambda}\xi
+ \le\sup_{\xi<\lambda}r(x_\xi)\le r(f)<\lambda.
+\]
+Thus $\lambda=\omega_2$.
+\end{proof}
+
+Call $a\in\Mon$ a \emph{floor} and $q\in B$ a \emph{delay}
+when $a\ge\id$ and $q\ge\id$, respectively. For $x\in B$ write
+\[
+ G(x,a,q)\iff(\exists^\infty n)(\forall k\in[n,q(n)])\ x(k)\le a(k).
+\]
+Here $[i,j]=\{k\in\omega:i\le k\le j\}$. For a fixed floor $a$
+and $Z\subseteq\Mon$ consider the condition
+\begin{equation}\label{gaps}
+ (\forall\text{ delays }q)(\exists z\in Z)\ G(z,a,q).
+\end{equation}
+
+A forcing has the \emph{Laver property} if for any sequence
+$(E_n:n<\omega)$ of nonempty finite sets in $V$,
+\[
+ p\Vdash\dot v\in\prod_n E_n
+ \ \Longrightarrow\quad
+ (\exists p'\le p)(\exists (S_n)_n\in V)\quad
+ \begin{cases}
+ S_n\subseteq E_n,\quad |S_n|\le n+1 & (n<\omega),\\
+ p'\Vdash\dot v\in\prod_n S_n .
+ \end{cases}
+\]
+We may replace $n+1$ by any positive integer widths $w(n)\to\infty$
+in $V$. Take $0=b_0<b_1<\cdots$ with $w(n)\ge j+1$ for
+$b_j\le n<b_{j+1}$ and use the finite sets
+$\prod_{b_j\le n<b_{j+1}}E_n$.
+
+Write $D=\Cant$ and let $\NN$ be the family of closed nowhere dense
+subsets of $D$. In an extension $W$ we interpret a compact set $C$
+coded in $V$ by
+\[
+ T_C=\{x\res n:x\in C,\ n<\omega\}\in V,\qquad
+ [T_C]^W=\{x\in W:(\forall n)\ x\res n\in T_C\},
+\]
+where $x$ ranges over the ambient sequence space. Thus $C\in\NN\cap V$
+refers to an old code, with all its branches in the current model.
+A continuous map $F:D\to B$ is given by its coordinates
+$F_n(u)=F(u)(n)$, each constant on a finite clopen partition of $D$.
+These partitions also define $F$ in $W$. For $x\in[T_{F[D]}]^W$,
+the sets $\{u\in D:F(u)\res n=x\res n\}$ are nonempty, closed
+and decreasing. Hence $[T_{F[D]}]^W=F^W[D^W]$.
+
+\begin{lem}\label{oldC}
+After one or two successive forcings with the Laver property, let
+$A\subseteq D$ satisfy $|\{u\res n:u\in A\}|\le n+1$ for every $n$.
+Then $A\subseteq C$ for some $C\in\NN$ coded in $V$.
+In particular this holds for every singleton.
+\end{lem}
+\begin{proof}
+Put $L_n=\{u\res n:u\in A\}$. If $L_n\subseteq 2^n$ and
+$|L_n|\le b(n)$, apply the Laver property over the preceding model
+to $E_n=[2^n]^{\le b(n)}$. In that model we obtain lists
+$\mathcal L_n\subseteq E_n$ with
+\[
+ L_n\in\mathcal L_n,\qquad |\mathcal L_n|\le n+1,\qquad
+ L_n\subseteq L'_n=\bigcup\mathcal L_n,\qquad |L'_n|\le(n+1)b(n).
+\]
+Starting with $b(n)=n+1$, repeat once if necessary. We get
+$(S_n)_n\in V$ with $L_n\subseteq S_n$ and $|S_n|\le(n+1)^3$.
+In $V$ put $C=\{u\in D:(\forall n)\ u\res n\in S_n\}$.
+Each prefix of a member of $A$ has arbitrarily long extensions
+passing the finite tests in $V$. By K\"onig's lemma it therefore
+belongs to $T_C$. Thus $A$ is contained in the interpretation
+of the closed set $C$. No cylinder of length $k$ lies in $C$, since
+$2^{n-k}>(n+1)^3$ for all sufficiently large $n$.
+\end{proof}
+
+\begin{thm}\label{main}
+In $\mathsf{ZFC}$ there is a proper forcing $\PP$ of size at most
+$\cc$ with the Laver property adding a continuous injection
+$F:D\to B$ with $F(u)\ge\id$ for all $u$, such that
+\begin{enumerate}
+\item for each $Z\in V$ satisfying \eqref{gaps} in $V$ for $\id$,
+$Z\cap\lo F[D]\ne\varnothing$;
+\item for each $C\in\NN\cap V$ there is $h\in B\cap V$ with
+$(\forall u\in C)\ F(u)\le h$.
+\end{enumerate}
+\end{thm}
+
+In Section~\ref{first} we prove this simultaneously for every
+ground-model floor $a$ in place of $\id$. The same generic label
+gives a continuous injection $F_a$ with $F_a(u)\ge a$ for all $u$,
+satisfying (1) for $a$ and (2) for $F_a$. We write $F=F_{\id}$.
+
+Put $T_a=F_a[D]$. This is a perfect compact set. The bound in
+Theorem~\ref{main}(2) persists in further extensions. A violation
+at coordinate $n$ would give a nonempty intersection of $C$ with
+a clopen set coded by that coordinate of $F_a$, hence a branch
+already present when $F_a$ was added. After any further forcing
+with the Laver property, apply Lemma~\ref{oldC} over $V$ to
+each singleton $\{u\}$ in the domain of $F_a$. This gives
+\[
+ (\forall y\in T_a)(\exists h\in B\cap V)\quad y\le h .
+\]
+
+\begin{thm}\label{second}
+Assume $\mathsf{CH}$. There is a $\sigma$-centered forcing $\QQ$
+of size at most $\cc$ with the Laver property adding a code for
+a compact set $K\subseteq\Mon$ with the following properties.
+In the extension by $\QQ$ and after any further forcing with the
+Laver property, the interpretation of this code satisfies
+\begin{equation}\label{dominates}
+ (\forall g\in B\cap V)(\exists y\in K)\quad g\ls y
+\end{equation}
+and
+\begin{equation}\label{slow}
+ (\forall y\in K)(\exists\text{ floor }a\in V)
+    (\forall\text{ delays }q\in V)\quad G(y,a,q).
+\end{equation}
+\end{thm}
+
+In Section~\ref{model} we use \eqref{slow} with a delay $q$ depending on the floor $a$.
+
+\section{Two selection arguments}\label{selection}
+
+Fix finite nonempty discrete sets $E_n$, put $Y=\prod_n E_n$,
+and let $w(n)$ be positive integers with $w(n)\to\infty$.
+
+Suppose a rooted tree has labels $v_t\in Y$ and every nonterminal
+node $t$ has a sequence of distinct children whose labels converge
+to $v_t$. We can keep a subtree $T'$ with the same root, infinitely
+many of these children at every retained nonterminal node, and
+\begin{equation}\label{eq:thin-labels}
+ \bigl|\{v_t(n):t\in T'\}\bigr|\le w(n)\qquad(n<\omega).
+\end{equation}
+Indeed, start with the root $t_0$. At step $j\ge1$ write
+$j=2^i(2k+1)$, so $i<j$. If $t_i$ is terminal, let $t_j=t_0$.
+Otherwise take a new child $t_j$ of $t_i$ with
+\[
+ v_{t_j}(n)=v_{t_i}(n)\quad\text{for every }n\text{ with }w(n)\le j.
+\]
+There are only finitely many such $n$. Each $i$ occurs infinitely
+often. At coordinate $n$ only $t_0$ and the steps $1\le j<w(n)$
+can add values, proving \eqref{eq:thin-labels}.
+
+\begin{lem}\label{split}
+Let $P$ be Polish and $A\subseteq P\times\Mon$ analytic. Then
+\[
+ \{p\in P:A_p\text{ is unbounded for }\ls\}\text{ is analytic},
+ \qquad A_p=\{x:(p,x)\in A\}.
+\]
+If $J\subseteq\Mon\times Y$ is analytic and $\pi_1[J]$ is unbounded,
+there are $S_n\subseteq E_n$ such that
+\[
+ |S_n|\le w(n),\qquad
+ \pi_1\bigl[J\cap(\Mon\times\textstyle\prod_n S_n)\bigr]
+      \text{ is unbounded}.
+\]
+\end{lem}
+\begin{proof}
+Write $J=\pi_{1,2}[F]$ with $F\subseteq\Mon\times Y\times B$
+closed. Use basic cylinders fixing equally many digits of each
+coordinate. We claim that $\pi_1[F]$ is unbounded iff there are
+cylinders $U_t$ of length $m_t$ and integers $l_t\ge m_t$,
+$t\in\Seq$, such that, writing $tj=t\cat\langle j\rangle$,
+\begin{align*}
+ U_t\cap F&\ne\varnothing,\qquad U_{tj}\subseteq U_t,\qquad
+ m_{tj}>\max\{l_t,j\},\\
+ (x,v,r)\in U_{tj}&\quad\Longrightarrow\quad x(l_t)>j .
+\end{align*}
+Indeed, delete from $F$ every basic piece with bounded first projection.
+The deleted part has bounded projection: for countably many bounds
+$g_i$ use $g(n)=\max_{i\le n}g_i(n)$. Thus the closed remainder $F'$
+is nonempty and each basic piece meeting $F'$ has unbounded projection
+on $F'$. Starting with the whole space at the root, choose $l_t\ge m_t$
+with
+\[
+ \sup\{x(l_t):(x,v,r)\in F'\cap U_t\}=\omega.
+\]
+Otherwise the coordinatewise maxima would bound the projection.
+Choose points of $F'\cap U_t$ with strictly increasing values at $l_t$
+and take cylinders about them as above. Conversely, given $g\in B$,
+at node $t$ choose $j\ge g(l_t)$. The nested cylinders determine
+a point $(x,v,r)\in F$ by closedness. Since $l_{tj}>l_t$,
+$x(l_t)>g(l_t)$ at infinitely many coordinates.
+
+For the first assertion, use a closed representation of $A$ in
+$P\times\Mon\times B$ and the same criterion in the section at $p$,
+omitting $Y$. Include a point of the closed section in every $U_t$
+among the witnesses. All the requirements on $p$, the cylinders,
+integers and points are Borel. Projection gives the assertion.
+
+For the second assertion choose $(x_t,y_t,r_t)\in U_t\cap F$.
+At each $t$ pass to a sequence of children $tj$ with $y_{tj}\to v_t$,
+using compactness of $Y$. Then $v_t$ has the prefix prescribed by $U_t$.
+In particular,
+\[
+ v_{tj}\res m_{tj}=y_{tj}\res m_{tj},\qquad
+ m_{tj}>j,\qquad v_{tj}\longrightarrow v_t
+\]
+along the chosen sequence. Apply \eqref{eq:thin-labels} and put
+$S_n=\{v_t(n):t\in T'\}$. Every branch through $T'$ gives a point
+of $F$ with second coordinate in $\prod_n S_n$. The retained child
+indices at each node are unbounded, so we can still take $j\ge g(l_t)$
+for any prescribed $g$.
+\end{proof}
+
+\begin{lem}\label{covers}
+Let $(O_e:e\in E)$ be an open cover of $B$ by sets downward closed
+for $\le$, and let $c:E\to Y$. There is $E'\subseteq E$ with
+\[
+ B=\bigcup_{e\in E'}O_e,\qquad
+ |\{c(e)(n):e\in E'\}|\le w(n)\quad(n<\omega).
+\]
+\end{lem}
+\begin{proof}
+For $s\in\Seq$ let $[s]=\{x\in B:s\subseteq x\}$.
+Stop a branch at the first $s$ with $[s]\subseteq O_{e_s}$ for
+some $e_s$. The tree is well founded since the $O_e$ are open and
+cover $B$. Label each leaf by $c(e_s)$ and, recursively, each
+nonterminal node by a subsequential limit of its children's labels.
+Apply \eqref{eq:thin-labels} and let $E'$ consist of the $e_s$ at
+retained leaves. Given $h\in B$, at each nonterminal $s$ follow a
+retained child $s\cat\langle j\rangle$ with $j\ge h(|s|)$.
+At the resulting leaf $t$,
+\[
+ x=t\cup(h\res[|t|,\omega))\in[t]\subseteq O_{e_t},
+ \qquad h\le x\quad\Longrightarrow\quad h\in O_{e_t}.
+\]
+\end{proof}
+
+\section{The first forcing}\label{first}
+
+Put $A=2^{<\omega}$, $\X=\omega^A$ and
+$D_0=\{u\in D:(\exists m)(\forall n\ge m)\ u(n)=0\}$.
+For a floor $a$ and a label $p\in\X$ define $F_{a,p}:D\to B$ by
+\begin{equation}\label{eq:labels}
+ p_u(n)=p(u\res(n+1)),\qquad
+ F_{a,p}(u)(n)=2\max\{a(n),p_u(n)\}+u(n).
+\end{equation}
+The first $m$ output digits depend only on $u\res m$ and
+$p\res 2^{\le m}$. Moreover,
+\[
+ F_{a,p}(u)(n)\ge\max\{a(n),p_u(n)\},\qquad F_{a,p}(u)(n)\bmod 2=u(n).
+\]
+Thus $F_{a,p}$ is a continuous injection. A single generic label
+will serve for every ground-model floor.
+
+\subsection{Conditions}
+
+Write $[s]=\{u\in D:s\subseteq u\}$ for $s\in A$, and
+$[p]_m=\{p'\in\X:p'\res 2^{\le m}=p\res 2^{\le m}\}$.
+The sets $[p]_m$ form a clopen basis of $\X$. For an ordered list
+$\uu=(U_1,\ldots,U_k)$ of pairwise disjoint cylinders in $D$, put
+\[
+ \begin{aligned}
+ A_{\uu}&=\{s\in A:(\forall i\in\{1,\ldots,k\})\ [s]\not\subseteq U_i\},\\
+ B_{\uu}(h)&=\{p\in\X:(\forall s\in A_{\uu})\ p(s)\le h(s)\}
+                    &&(h\in\X),\\
+ R_{u,N}(x)&=\{p\in\X:(\forall n\ge N)\ x(n)\le p_u(n)\}
+                    &&(u\in D_0,\ N<\omega,\ x\in\Mon).
+ \end{aligned}
+\]
+The last two relations are closed, also in their parameters for fixed
+$u,N,\uu$. Define $D_{()}(P)\iff P\ne\varnothing$ for $P\subseteq\X$.
+If $k>0$, put $\uu'=(U_2,\ldots,U_k)$. Then $D_{\uu}(P)$ means
+that there are $h\in\X$, $u\in U_1\cap D_0$ and $N<\omega$ such that
+\begin{equation}\label{test}
+ \{x\in\Mon:D_{\uu'}(P\cap B_{\uu}(h)\cap R_{u,N}(x))\}
+ \quad\text{is unbounded for }\ls .
+\end{equation}
+In particular, $u$ and $N$ are chosen \emph{before} $x$.
+One can use arbitrary $x\in B$ and require
+$\max_{i\le n}x(i)\le p_u(n)$ instead: taking running maxima
+preserves unboundedness, and it fixes every $x\in\Mon$.
+
+Induction on $k$ gives
+\[
+ P\subseteq Q,\quad U_i\subseteq V_i\ (1\le i\le k),\quad D_{\uu}(P)
+ \quad\Longrightarrow\quad D_{(V_1,\ldots,V_k)}(Q)
+\]
+when the $V_i$ are pairwise disjoint. Indeed
+$A_{(V_1,\ldots,V_k)}\subseteq A_{\uu}$.
+For an analytic family $(P_z)_z$, the set of $z$ with $D_{\uu}(P_z)$
+is analytic. For $k=0$ this is projection. At the next step apply
+the induction hypothesis with parameters $(z,h,x)$ in \eqref{test},
+then Lemma~\ref{split} with parameters $(z,h)$, and project out $h$.
+There are only countably many choices of $u,N$.
+
+A condition $P\in\PP$ is a nonempty closed subset of $\X$ such that
+\[
+ W\subseteq P\text{ relatively open},\quad W\ne\varnothing
+ \quad\Longrightarrow\quad D_{\uu}(W)\text{ for every list }\uu .
+\]
+Use inclusion, with smaller sets stronger. It suffices to test
+nonempty $P\cap[p]_m$, and each such set is a condition.
+Since $\X$ is second countable, $|\PP|\le\cc$.
+
+To see that $\X\in\PP$, fix $[p]_m$ and a nonempty list $\uu$.
+Choose $u_i\in U_i\cap D_0$ and $N>m$ such that
+$[u_i\res N]\subseteq U_i$ for $1\le i\le k$. For
+$x_1,\ldots,x_k\in\Mon$ use the label
+\[
+ p'(s)=
+ \begin{cases}
+ p(s),& |s|\le m,\\
+ x_i(n),& s=u_i\res(n+1),\quad n\ge N,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Once $x_1,\ldots,x_{i-1}$ are fixed, all these labels agree on
+$A_{(U_i,\ldots,U_k)}$. Use their common values there for the bound
+in \eqref{test}. Fixing $x_i$ puts the remaining family in
+$R_{u_i,N}(x_i)$. Backward induction gives $D_{\uu}([p]_m)$,
+since $\Mon$ is unbounded.
+
+For each $m$ the conditions contained in some $[p]_m$ are dense,
+and compatible conditions agree on the labels they fix. This defines
+the generic label $\dot p$. For any closed $L\subseteq\X$ coded in $V$,
+\begin{equation}\label{eq:closed-labels}
+ P\subseteq L\quad\Longrightarrow\quad P\Vdash\dot p\in L .
+\end{equation}
+Indeed every finite level fixed below $P$ occurs in $L$.
+Fix a floor $a\in V$ and put $\dot F_a=F_{a,\dot p}$.
+
+\subsection{Inserting an old function}
+
+\begin{lem}\label{insert}
+For each $P\in\PP$ there is a delay $q$ such that
+\[
+ z\in\Mon,\quad G(z,a,q)
+ \quad\Longrightarrow\quad
+ (\exists Q\le P)\ Q\Vdash(\exists u\in D)\ z\ls\dot F_a(u).
+\]
+\end{lem}
+\begin{proof}
+Let $\mathcal W$ consist of $P$ and its nonempty basic clopen
+restrictions. For each triple $\eta=(W,U,\uu)$ with $W\in\mathcal W$
+and $(U,\uu)$ a disjoint list, apply \eqref{test} to $(U,\uu)$
+and drop the first bound $B_{(U,\uu)}(h)$. We obtain
+$u_\eta\in U\cap D_0$ and $N_\eta<\omega$ such that
+\[
+ H_\eta=\{x\in\Mon:D_{\uu}(W\cap R_{u_\eta,N_\eta}(x))\}
+\]
+is analytic and unbounded. Use the tree of Lemma~\ref{split} for
+$H_\eta$, with splitting indices $l_t^\eta$, $t\in\Seq$. For
+each $n$ choose a child $t\cat j$ fixing $x(l_t^\eta)>a(n)$ and put
+\[
+ d_{\eta,t}(n)=l_{t\cat j}^\eta,\qquad
+ c_\eta=\max\{N_\eta,l_\varnothing^\eta\},\qquad
+ N=c_{(P,D,())}.
+\]
+
+Enumerate the functions $d_{\eta,t}$ as $(d_i)_i$ and the pairs
+$(W,\uu)$ as $(W_i,\uu_i)_i$. We now define $q$, independently of
+$z$. At $k\ge N$, consider $i<k$ and each nondecreasing
+$v\in\{0,\ldots,a(k)\}^k$. Whenever possible choose $p\in W_i$,
+$u\in D$ such that
+\[
+ (\forall j\in[N,k))\quad v(j)\le\max\{a(j),p_u(j)\}.
+\]
+Choose a basic $W'\in\mathcal W$ with $p\in W'\subseteq W_i\cap[p]_k$.
+Shrink the cylinders of $\uu_i$ to cylinders avoiding $u$, and
+then choose a cylinder $U$ about $u$ disjoint from all of them
+with $U\subseteq[u\res k]$. This is possible since no cylinder has
+an isolated point. Write $\widetilde{\uu}$ for the list
+of subcylinders and record $c_\eta$ for $\eta=(W',U,\widetilde{\uu})$.
+In particular,
+\begin{equation}\label{eq:label-prefix}
+ (\forall p'\in W')(\forall u'\in U)(\forall j\in[N,k))\quad
+ v(j)\le\max\{a(j),p'_{u'}(j)\}.
+\end{equation}
+With $I_k$ the set of records at $k$ ($I_k=\varnothing$ if $k<N$), put
+\[
+ |I_k|\le k(a(k)+1)^k,\qquad
+ q(k)=\max\bigl(\{k\}\cup I_k\cup\{d_i(k):i\le k\}\bigr).
+\]
+
+Fix $z$ as in the statement. The set
+$J=\{n:(\forall j\in[n,q(n)])\ z(j)\le a(j)\}$ is infinite.
+For each $\eta$ we claim that
+\begin{equation}\label{bridge}
+ (\exists x\in H_\eta)(\forall j\ge l_\varnothing^\eta)\quad
+ z(j)\le\max\{a(j),x(j)\}.
+\end{equation}
+At node $t$ take $i$ with $d_i=d_{\eta,t}$ and
+$n\in J$ above $\max\{i,l_t^\eta\}$. Pass to the child $t'$ chosen
+for $n$. Suppressing $\eta$, we have $l_t<l_{t'}=d_i(n)\le q(n)$.
+For the resulting branch record $x\in H_\eta$ and $l_t\le j<l_{t'}$,
+\[
+ \begin{aligned}
+ j<n&\ \Longrightarrow\ z(j)\le z(n)\le a(n)<x(l_t)\le x(j),\\
+ j\ge n&\ \Longrightarrow\ n\le j<l_{t'}\le q(n)
+                      \ \Longrightarrow\ z(j)\le a(j) .
+ \end{aligned}
+\]
+The intervals $[l_t,l_{t'})$ cover the required tail.
+
+Define
+\[
+ P_z=\{p\in P:(\exists u\in D)(\forall j\ge N)\
+                         z(j)\le\max\{a(j),p_u(j)\}\}.
+\]
+This set is closed by compactness of $D$. It is nonempty by
+\eqref{bridge} for $\eta=(P,D,())$: take
+$p\in P\cap R_{u_\eta,N_\eta}(x)$, using the empty test.
+To show $P_z\in\PP$, suppose $W_i\cap P_z\ne\varnothing$ and
+test $\uu_i$. Choose $k\in J$ above $\max\{i,N\}$.
+Since $z(j)\le z(k)\le a(k)$ for $j<k$, $v=z\res k$ was considered.
+A witness to $W_i\cap P_z\ne\varnothing$ ensures that a record
+$\eta=(W',U,\widetilde{\uu})$ was made. Choose $x$ by \eqref{bridge}.
+For each $p'\in W'\cap R_{u_\eta,N_\eta}(x)$ we have
+\[
+ \begin{array}{rl}
+ N\le j<k:& z(j)\le\max\{a(j),p'_{u_\eta}(j)\}
+                                  \quad\text{by \eqref{eq:label-prefix}},\\
+ k\le j\le q(k):& z(j)\le a(j),\\
+ j>q(k)\ge c_\eta:& z(j)\le\max\{a(j),x(j)\}\le\max\{a(j),p'_{u_\eta}(j)\}.
+ \end{array}
+\]
+Hence $W'\cap R_{u_\eta,N_\eta}(x)\subseteq W_i\cap P_z$.
+The left side passes $D_{\widetilde{\uu}}$ by $x\in H_\eta$. Monotonicity gives
+$D_{\uu_i}(W_i\cap P_z)$. This proves $P_z\in\PP$.
+Finally \eqref{eq:closed-labels} and \eqref{eq:labels} give the
+conclusion with $Q=P_z$. The code for $P_z$ uses just the finite
+tests obtained by replacing $j\ge N$ by $N\le j<m$ for each $m$:
+the corresponding closed sets of inputs are nested in $D$.
+\end{proof}
+
+For $Z\in V$ satisfying \eqref{gaps} for $a$, first choose
+$q$ for $P$, then $z\in Z$ with $G(z,a,q)$. Lemma~\ref{insert}
+gives the insertion assertion for $F_a$ by density.
+
+\subsection{Fusion}
+
+Fix a nonempty list $\uu$ and $C\in\NN$, possibly empty. For every
+condition $P$ there are a closed $L\subseteq P$ and $h\in\X$ with
+\begin{equation}\label{eq:label-L}
+ \begin{gathered}
+ D_{\uu}(L),\qquad \text{no condition is contained in }L,\\
+ (\forall p\in L)(\forall s\in A)\quad
+                  [s]\cap C\ne\varnothing\ \Longrightarrow\ p(s)\le h(s).
+ \end{gathered}
+\end{equation}
+Indeed, take subcylinders $V_i\subseteq U_i\setminus C$ leaving a
+nonempty cylinder $V\subseteq D\setminus\bigcup_i V_i$.
+For $\mathcal V=(V_1,\ldots,V_k)$ take $h$ as in \eqref{test} and set
+$L=P\cap B_{\mathcal V}(h)$. Intersecting again with
+$B_{\mathcal V}(h)$ changes nothing, so $D_{\mathcal V}(L)$ and
+$D_{\uu}(L)$ hold. The last line of \eqref{eq:label-L} follows
+from $[s]\cap C\ne\varnothing\Rightarrow s\in A_{\mathcal V}$.
+For every $u\in V$ and $p\in L$,
+\[
+ p_u(n)\le h(u\res(n+1))\qquad(n<\omega).
+\]
+Thus $p\in R_{u,N}(x)$ implies $x\ls h_u$.
+This precludes the test $(V)$ on $L$, and hence any condition in $L$.
+
+\begin{lem}\label{lem:label-fusion}
+Let $(\uu_n)_n$ list all nonempty disjoint lists, each infinitely
+often. Suppose $P_t\in\PP$ and $L_t\subseteq P_t$ is closed,
+contains no condition and passes $D_{\uu_{|t|}}$, for $t\in\Seq$.
+Choose $p_{tj}\in L_t$ so every tail of $(p_{tj})_j$ is dense in
+$L_t$. Suppose
+\[
+ P_{t\cat j}\subseteq P_t\cap[p_{tj}]_j
+ \qquad(t\in\Seq,\ j<\omega).
+\]
+Then $P_*=\overline{\bigcup_t L_t}$ is a condition below
+$P_\varnothing$, and $\{P_t:|t|=m\}$ is predense below $P_*$
+for every $m$.
+\end{lem}
+\begin{proof}
+If a basic clopen $W$ meets $P_*$, it meets some $L_t$.
+Choose $j$ so large that $p_{tj}\in W$ and $[p_{tj}]_j\subseteq W$.
+For each list $\uu\ne()$ take $s\supseteq t\cat j$ with
+$\uu_{|s|}=\uu$. Then
+$L_s\subseteq P_{t\cat j}\cap P_*\subseteq W\cap P_*$
+gives $D_{\uu}(W\cap P_*)$. Also $P_*\subseteq P_\varnothing$
+by closedness.
+
+Put $Q_t=\overline{\bigcup_{s\supseteq t}L_s}$.
+We have
+\[
+ Q_t=L_t\cup\bigcup_j Q_{t\cat j},\qquad
+ P_*\subseteq \bigcup_{|t|<m}L_t\ \cup\ \bigcup_{|t|=m}P_t .
+\]
+For the first equality, if $p\in Q_t\setminus L_t$, choose $k$ with
+$[p]_k\cap L_t=\varnothing$. For $j\ge k$,
+$Q_{t\cat j}\subseteq[p_{tj}]_j$ misses $[p]_k$.
+Thus $p$ belongs to the finite closed union $\bigcup_{j<k}Q_{t\cat j}$.
+Iterating the equality gives the inclusion.
+For $R\le P_*$ the sets $R\cap L_t$ have empty relative interior:
+otherwise a clopen restriction of $R$ would be contained in $L_t$.
+By the Baire category theorem, some $R\cap P_t$, $|t|=m$, has
+nonempty relative interior in $R$. A basic clopen restriction
+there is below both $R$ and $P_t$.
+\end{proof}
+
+For properness, let $M\prec H(\theta)$ be countable, with $P,\PP\in M$
+and $\theta$ sufficiently large and regular. Enumerate the dense
+subsets of $\PP$ in $M$ as $(\mathcal D_n)_n$. Start with
+$P_\varnothing=P$. At depth $n$ use \eqref{eq:label-L}
+with $C=\varnothing$, choosing both $L_t$ and the sequence of
+centers in $M$. By elementarity choose
+\[
+ P_{t\cat j}\in\mathcal D_n\cap M,\qquad
+ P_{t\cat j}\subseteq P_t\cap[p_{tj}]_j .
+\]
+Lemma~\ref{lem:label-fusion} makes each $\mathcal D_n\cap M$
+predense below $P_*$, as required.
+
+\subsection{The Laver property and bounds on old closed sets}
+
+\begin{lem}\label{narrow}
+Let $J\subseteq\X\times Y$ be analytic, with $Y=\prod_n E_n$ and
+$w$ as in Section~\ref{selection}. If $D_{\uu}(\operatorname{proj}_1J)$,
+there are $S_n\subseteq E_n$, $|S_n|\le w(n)$, such that
+$D_{\uu}(\operatorname{proj}_1(J\cap(\X\times\prod_n S_n)))$.
+\end{lem}
+\begin{proof}
+Write $P=\operatorname{proj}_1J$. For the empty list use one point
+of $J$. Otherwise take $h,u,N$ in \eqref{test} and put
+$d(n)=\lfloor\sqrt{w(n)}\rfloor$, $Y'=\prod_n[E_n]^{\le d(n)}$.
+For $v\in Y'$ set $P_v=\operatorname{proj}_1(J\cap(\X\times\prod_n v(n)))$.
+The relation
+\[
+ J'=\{(x,v)\in\Mon\times Y':
+           D_{\uu'}(P_v\cap B_{\uu}(h)\cap R_{u,N}(x))\}
+\]
+is analytic by the parameter assertion above. Its projection is
+exactly the set in \eqref{test}: one inclusion uses $P_v\subseteq P$;
+the other follows by induction with widths $d(n)$ on $J$ restricted
+to $p\in B_{\uu}(h)\cap R_{u,N}(x)$. Apply Lemma~\ref{split}
+to $J'$ with widths $d(n)$. For the resulting families $\mathcal S_n$
+take $S_n=\bigcup\mathcal S_n$. Then
+\[
+ |S_n|\le d(n)^2\le w(n),\qquad
+ v\in\prod_n\mathcal S_n\ \Longrightarrow\ \prod_n v(n)\subseteq\prod_n S_n.
+\]
+Thus the same $h,u,N$ work by monotonicity.
+\end{proof}
+
+Suppose $P\Vdash\dot v\in Y$. For $Q\le P$ put
+\[
+ J_Q=\{(p,v)\in Q\times Y:
+  (\forall m)(\exists R\le Q)\ R\subseteq[p]_m
+                       \ \land\ R\Vdash\dot v\res m=v\res m\}.
+\]
+Failure at $m$ depends only on the two indicated finite restrictions,
+so $J_Q$ is closed. For fixed $p\in Q$, the set of $v$ satisfying
+the requirement at $m$ is nonempty by deciding $\dot v\res m$ below
+$Q\cap[p]_m$. These sets are clopen and decreasing in $m$, so
+compactness of $Y$ gives $\operatorname{proj}_1J_Q=Q$.
+
+Index the nodes of $\Seq$ injectively by $i(t)\in\omega$, parents
+first and $i(\varnothing)=0$; order by $|t|+\sum_{j<|t|}t(j)$,
+breaking finite ties arbitrarily. Put $d(n)=\lfloor\sqrt{n+1}\rfloor$.
+At $t$ in Lemma~\ref{lem:label-fusion}, choose $L_t$ by
+\eqref{eq:label-L} with $C=\varnothing$. Apply Lemma~\ref{narrow} to
+$J_{P_t}\cap(L_t\times Y)$ with widths $d(n)$. For the resulting
+sets $S^t_n$ replace $L_t$ by
+\[
+ \operatorname{proj}_1\bigl(J_{P_t}\cap(L_t\times\textstyle\prod_n S^t_n)\bigr).
+\]
+This is closed by compactness of $Y$, still passes the test, and
+still contains no condition. For each center $p_{tj}$ choose
+$v_{tj}\in\prod_n S^t_n$ with $(p_{tj},v_{tj})\in J_{P_t}$.
+For $s=t\cat j$ choose $m\ge j$ with
+$\{n:d(n)\le i(s)\}\subseteq m$. By the definition of $J_{P_t}$ choose
+\[
+ P_s\le P_t,\qquad P_s\subseteq[p_{tj}]_m,\qquad
+ P_s\Vdash\dot v\res m=v_{tj}\res m .
+\]
+Fix $n$. Along a path to depth $d(n)$ the first edge $t\to s$
+with $i(s)\ge d(n)$ has $i(t)<d(n)$. Consequently
+\[
+ P_s\Vdash\dot v(n)\in S^t_n,\qquad
+ S_n=\bigcup_{i(t)<d(n)}S^t_n,\qquad |S_n|\le d(n)^2\le n+1 .
+\]
+Predensity at depth $d(n)$ gives $P_*\Vdash\dot v(n)\in S_n$.
+This proves the Laver property.
+
+Finally fix $C\in\NN\cap V$ and repeat the fusion from any $P$,
+using \eqref{eq:label-L} with bounds $h_t$ for $L_t$. For
+$s=t\cat j$ require $P_s\subseteq P_t\cap[p_{tj}]_{\max\{j,i(s)\}}$.
+For $n<\omega$ put
+\[
+ b(n)=2\max\bigl(\{a(n)\}\cup
+       \{h_t(r):i(t)\le n,\ r\in 2^{n+1}\}\bigr)+1 .
+\]
+If $p\in L_t$, $i(t)\le n$ and $u\in C$, then
+$F_{a,p}(u)(n)\le b(n)$ by \eqref{eq:label-L}.
+For a node of index $>n$, take the first edge $t\to s=t\cat j$
+on its path with $i(s)>n$. All labels below $s$ agree with
+$p_{tj}\in L_t$ through level $n+1$, so the same bound holds.
+It holds on $P_*$ by closedness. At level $n+1$ the test uses only
+the finite set $\{r\in2^{n+1}:[r]\cap C\ne\varnothing\}$, unchanged
+in further extensions. Hence $P_*\Vdash\dot F_a[C]\le b$, meaning
+$(\forall u\in C)\ \dot F_a(u)\le b$. This proves the second assertion for every
+floor $a\in V$ and completes the proof of Theorem~\ref{main}.
+
+\section{The second forcing}\label{secondposet}
+
+We construct an ultrafilter on a countable set of rows. The generic
+sequence of rows will code the compact set $K$ of Theorem~\ref{second}.
+Each old function
+is dominated on all sufficiently late rows by a suitable choice of
+words. Each sequence of short lists of choices admits
+a single old floor that works for every old delay.
+
+\subsection{An ultrafilter on finite sets of words}\label{ultra}
+
+Let $\Omega$ consist of the rows $e=(m,L)$ with $m\ge1$ and $L$
+a nonempty finite set of nondecreasing words in $\omega^m$.
+Write $m_e,L_e$ for the two coordinates. For $t\in L_e$, a floor
+$f$, a delay $q$ and $N\in\omega$, put
+\[
+ W(t,f,q,N)\iff
+ (\exists n\ge N)\bigl(q(n)<m_e\ \land\
+            (\forall k\in[n,q(n)])\ t(k)\le f(k)\bigr).
+\]
+A \emph{selector} assigns to each $e\in\Omega$ a set
+$S(e)\subseteq L_e$ with $\sup_e|S(e)|<\omega$.
+We use $Y=\prod_i E_i$ as in Section~\ref{selection}.
+
+\begin{thm}\label{uf}
+Under $\mathsf{CH}$ there is a nonprincipal ultrafilter
+$\mathcal U$ on $\Omega$ with the following properties.
+\begin{enumerate}
+\item\label{uf1} The lengths tend to infinity along $\mathcal U$.
+For each $g\in\Mon$,
+\[
+ \{e:(\exists t\in L_e)\ g\res m_e\le t\}\in\mathcal U.
+\]
+\item\label{uf2} For each selector $S$ there is a floor $f_S$
+such that, for every delay $q$ and every $N$,
+\[
+ \{e:(\forall t\in S(e))\ W(t,f_S,q,N)\}\in\mathcal U.
+\]
+\item\label{uf3} For every sequence of finite nonempty alphabets
+$E_i$, every $c:\Omega\to Y$ and all positive integer widths
+$w(i)\to\infty$, there is $D'\in\mathcal U$ such that
+$|\{c(e)(i):e\in D'\}|\le w(i)$ for every $i$.
+\end{enumerate}
+\end{thm}
+
+We construct a family $\mathcal E$ of subsets of $\Omega$ and
+a family $\mathcal S$ of pairs $(S,f_S)$ as in
+Theorem~\ref{uf}(\ref{uf2}). For the recursion we need only
+selectors with $|S(e)|\le1$ for all $e$. A finite requirement
+consists of the intersection $E$ of finitely many members of
+$\mathcal E$ and a finite $A\subseteq\mathcal S$. The empty
+intersection is $\Omega$.
+
+\paragraph{Invariant.}
+For each finite requirement $(E,A)$ there is a floor $b$ such
+that for every choice of $N,\ell<\omega$, a delay $q$ and a finite
+list $g_1,\ldots,g_d\in\Mon$ (possibly empty), there are $e\in E$
+with $m_e>\max(N,\ell)$ and $t_1,\ldots,t_d\in L_e$ satisfying
+\begin{align}
+ &t_j\res\ell=g_j\res\ell,\qquad
+                g_j\res m_e\le t_j \quad (1\le j\le d),\label{demand}\\
+ &W(t,f_S,q,N) \quad ((S,f_S)\in A,\ t\in S(e)),\label{chosen}\\
+ &W(t,b,q,N) \quad (t\in L_e\setminus\{t_1,\ldots,t_d\}).\label{extra}
+\end{align}
+The designated words $t_j$ may repeat. In \eqref{demand} we need
+agreement on a prescribed prefix to combine two requirements.
+Beyond the prefix, the lower bound alone will allow us to apply
+Lemma~\ref{covers}.
+
+Initially the invariant holds with $b=\id$. Take
+$m>\max(\ell,q(N))$ and use the words $g_j\res m$ together with
+the zero word. We may replace $b$ by any floor eventually above
+it by increasing $N$ in the application. Thus while the two
+families are countable, a diagonal bound gives a common witness
+$b$ for all finite requirements. The invariant persists at unions
+of increasing chains since each requirement uses only finitely
+many entries.
+
+\begin{lem}\label{cross}
+Fix a floor $b$. For $i=0,1$ suppose that to each floor $f$ with
+$b\ls f$ we assign a finite list $G_i(f)$ of members of $\Mon$,
+a delay $q_i(f)$ and an integer $N_i(f)$. There are two such
+floors $f_0,f_1$ such that, for $i\ne j$ and $g\in G_j(f_j)$,
+for some $n\ge N_i(f_i)$ we have $g\le f_i$ on
+$[n,q_i(f_i)(n)]$.
+\end{lem}
+\begin{proof}
+The sets
+\[
+ O(f)=\{x\in\Mon:(\exists n\ge N_0(f))
+        (\forall k\in[n,q_0(f)(n)])\ x(k)\le f(k)\}
+\]
+form a relatively open cover of $\Mon$ as $f$ ranges over the
+candidates. Indeed one may take $f\ge x,b$. Choose a countable
+subcover. Take a floor $f_1$ eventually above $b$ and all the
+functions in the lists $G_0(f)$ of this subcover. Now choose
+$O(f_0)$ from the subcover containing the pointwise maximum of
+$G_1(f_1)$, using zero for the empty list. For the reverse
+direction use eventual domination by $f_1$.
+\end{proof}
+
+\begin{lem}\label{add}
+For countable families satisfying the invariant, one may add a pair
+$(S,f_S)$ for any given selector with $|S(e)|\le1$, or add to
+$\mathcal E$ one cell of any given finite partition of $\Omega$,
+preserving the invariant.
+\end{lem}
+\begin{proof}
+For the partition it suffices to treat a set and its complement.
+Indeed successive decisions of the finitely many cells must
+include a positive decision by the invariant. Write $D_0,D_1$
+for the two cells in the binary case.
+
+Take a common witness $b$ and consider floors $f$ with $b\ls f$.
+In the selector case suppose that no such $f$ allows the addition
+of $(S,f)$ with common new witness $f$ in \eqref{extra}.
+In the partition case suppose instead that for neither $i$ does
+any such $f$ allow the addition of $D_i$ with common witness $f$.
+For each $i=0,1$ and each candidate $f$, choose a failure with
+old requirement $(E_i(f),A_i(f))$, parameters $N_i(f),\ell_i(f)$,
+$q_i(f)$ and list $G_i(f)$. It must involve the new constraint,
+since $f$ works for the old requirements.
+
+Apply Lemma~\ref{cross} and suppress the arguments $f_i$ in the
+chosen data. Apply the old invariant with $E_0\cap E_1$,
+$A_0\cup A_1$, the concatenated lists and $q=\max(q_0,q_1)$.
+Take $\ell$ at least both $\ell_i$ and strictly above the ends
+of the finitely many intervals supplied by Lemma~\ref{cross}.
+Take $N$ at least both $N_i$ and high enough that $b\le f_i$
+above $N$ for both $i$.
+
+The resulting $e$ belongs to both $E_i$ and passes all the old
+selector tests with their original parameters. For a given $i$
+keep as designated words only those assigned to $G_i$.
+Words assigned to the other list pass $W(t,f_i,q_i,N_i)$
+by prefix agreement on the chosen intervals. Words assigned to
+neither list pass it by \eqref{extra} for $b$, with the larger
+$N$ and $q$. Thus \eqref{demand} and the new version of
+\eqref{extra} hold for both $i$. In the partition case take
+the cell containing $e$, a contradiction. In the selector case,
+for each $i$ a word in $S(e)$ must fail $W(t,f_i,q_i,N_i)$.
+Any such word is assigned to list $i$ and to no other list.
+This requires two distinct words in $S(e)$.
+\end{proof}
+
+\begin{lem}\label{slim}
+For countable families satisfying the invariant, given $c:\Omega\to Y$
+and positive integer widths $w(i)\to\infty$, a set satisfying the
+bound in Theorem~\ref{uf}(\ref{uf3}) can be added to $\mathcal E$
+preserving the invariant.
+\end{lem}
+\begin{proof}
+By successive applications of Lemma~\ref{add}, for each $i$ add
+one cell specifying $c(e)(i)=v(i)$. Take a common witness $b$
+for the enlarged countable system.
+
+Enumerate by $j<\omega$ the finite requirements together with
+$N,\ell$ and an arbitrary finite list of nondecreasing words
+$u_1,\ldots,u_d$ of length $\ell$. These are all the data except
+$q$ and the tails of the demands. Put $w_0(i)=\lfloor\sqrt{w(i)}\rfloor$.
+For item $j$ impose in addition the cells specifying
+$c(e)(i)=v(i)$ for all $i$ with $w_0(i)\le j+1$. There are only
+finitely many such $i$.
+
+For $h\in B$ put $q_h(n)=\max(n,h(n))$ and extend each $u_l$ to
+$g_{l,h}$ by taking at $k\ge\ell$ the maximum of $0$, the entries
+of $u_l$ and the values $h(r)$ for $r\le k$. For each $e$ satisfying
+the set and length constraints, including the additional cells,
+let $O_e$ consist of the $h$ for which \eqref{demand}--\eqref{extra}
+hold for some assignment in $L_e$ with parameters $q_h,g_{l,h}$.
+These sets cover $B$ by the invariant. They are open because only
+$h\res m_e$ matters, and lower because decreasing $h$ weakens the
+demands beyond the fixed prefixes and shortens the intervals.
+Lemma~\ref{covers} gives a subcover indexed by a set $D_j$ whose
+colors have widths at most $w_0(i)$.
+
+Take $D'=\bigcup_j D_j$. At coordinate $i$ at most $w_0(i)-1$
+sets can add values besides $v(i)$, and
+\[
+ 1+(w_0(i)-1)w_0(i)\le w(i).
+\]
+For any instance of the invariant take the item $j$ with the
+prescribed prefixes and choose $h$ pointwise above $q$ and all
+the demands. In a witness from $D_j$ for $h$, keep the same
+designated words. The prescribed prefixes agree, $q\le q_h$ and
+$g_l\le g_{l,h}$ for each demand $g_l$, so the original instance
+is satisfied. Thus the same $b$ works with $D'$ added.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{uf}]
+Under $\mathsf{CH}$ run the construction for $\omega_1$ steps,
+attending to all selectors of size at most one and all colorings
+with prescribed widths. Finite alphabets can be coded by finite
+initial segments of $\omega$. Apply Lemmas~\ref{add} and~\ref{slim}
+and take unions at limits.
+
+Extend to an ultrafilter the family consisting of the resulting
+$\mathcal E$, the length and domination sets in (\ref{uf1}) and
+the sets in (\ref{uf2}) for the recorded pairs. It has the finite
+intersection property by the invariant, taking the maximum of the
+finitely many delays and cutoffs and using all the demanded functions.
+The length sets imply nonprincipality. For an arbitrary selector,
+write it as a pointwise union of finitely many selectors of size
+at most one. Use $\id$ for the empty selector. Otherwise take the
+maximum of their floors and intersect the
+corresponding members of $\mathcal U$ for each $q,N$.
+\end{proof}
+
+\subsection{Trees and decisions}
+
+Fix $\mathcal U$ as in Theorem~\ref{uf}. For $\QQ$ use Laver
+forcing $\mathbb L(\mathcal U)$ on $\Omega$, requiring the lengths
+$m_e$ to increase strictly along each branch. A condition is a tree
+$R\subseteq\Omega^{<\omega}$ with a stem comparable to every
+node and with
+\[
+ \{e:s\cat\langle e\rangle\in R\}\in\mathcal U
+\]
+at every node $s$ of $R$ extending or equal to the stem. The order
+is inclusion, with smaller trees stronger. Write $R_s$ for the tree
+restricted to nodes comparable with $s$, and call an extension
+\emph{pure} if it keeps the stem. Finitely many conditions with
+the same stem have a common extension by intersection. Thus $\QQ$
+is $\sigma$-centered and hence proper, and $|\QQ|\le\cc$ since
+$\Omega$ is countable.
+
+\begin{lem}\label{pure}
+Every name forced by a condition to lie in a fixed finite set
+can be decided by a pure extension. The forcing $\QQ$ has the
+Laver property.
+\end{lem}
+\begin{proof}
+Given the name and a tree $R$, mark a node $s$ at or above
+the stem if a pure extension of $R_s$ decides the name. The
+value is unique by intersection. If a $\mathcal U$-large set
+of children of $s$ are marked, the same value occurs on a
+$\mathcal U$-large set. The union of the corresponding deciding
+trees then marks $s$, since their restrictions form a predense
+family below this union. An unmarked stem would thus yield a
+condition of unmarked nodes at and above the stem, contradicting
+density of decisions.
+
+Suppose $R\Vdash\dot v\in Y$. At every $s$ at or above its stem
+put $v_s(i)$ equal to the value of $\dot v(i)$ decided by a pure
+extension of $R_s$. The value is unchanged under pure refinement
+by compatibility. For each $i$ the child labels agree with $v_s(i)$
+on a $\mathcal U$-large set, by restricting a pure decision to
+its immediate successors.
+
+Fix positive widths $w(i)\to\infty$ and put
+$d(i)=\lfloor\sqrt{w(i)}\rfloor$. Give the nodes distinct indices
+$j(s)\in\omega$. Working one level at a time from the stem, first
+refine purely at each surviving node $s$ to decide the first $|s|$
+coordinates by finitely many pure decisions. Then restrict its
+successors so that
+\begin{itemize}
+\item their labels have at most $d(i)$ values at each $i$,
+by Theorem~\ref{uf}(\ref{uf3}) applied to
+$e\mapsto v_{s\cat\langle e\rangle}$ with arbitrary values off
+the successor set,
+\item their labels agree with $v_s$ at all $i$ with $d(i)\le j(s)+1$.
+\end{itemize}
+The second restriction uses only finitely many coordinates per
+node. Subsequent levels keep these successor sets, so the intersection
+is a condition. For each $i$, besides the stem label, at most
+$d(i)-1$ nodes can introduce new values through their children,
+at most $d(i)$ values apiece. The subtrees at any fixed level
+above the stem and of length greater than $i$ decide $\dot v(i)$
+and form a predense family. The bound
+$1+(d(i)-1)d(i)\le w(i)$ gives the Laver property.
+\end{proof}
+
+Theorem~\ref{uf}(\ref{uf3}) says that $\mathcal U$ is a Laver
+ultrafilter in the terminology of Horvath and \"Ozalp
+\cite[Definition 2.1 and Fact 2.2]{HO}. See also their Theorem 2.8
+and, for co-ideals, \cite[Theorem 3.5]{GNR}. The argument above
+includes the length restriction on our trees.
+
+\subsection{The generic compactum}
+
+\begin{proof}[Proof of Theorem~\ref{second}]
+For the generic sequence $(e_i)_{i<\omega}$ put
+$m_i=m_{e_i}$ and $m_{-1}=0$. For each choice of $t_i\in L_{e_i}$,
+set
+\[
+ u(k)=t_i(k)\quad(m_{i-1}\le k<m_i),\qquad
+ y(k)=\max_{l\le k}u(l).
+\]
+Take all such $y$ as $K$. This is a continuous image of a product
+of finite nonempty sets. The same description gives the interpretation
+of $K$ in further extensions. Indeed every finite prefix of an output
+uses only finitely many choices, and any branch of the tree of $K$
+has a representing sequence of choices by compactness of the product.
+
+For $g\in B\cap V$, apply Theorem~\ref{uf}(\ref{uf1}) to its running
+maximum. In any condition we may restrict the successors at every
+node from its stem onward to rows admitting a word above the
+corresponding prefix of $g$. By density, all sufficiently late
+generic rows admit such a choice. Thus some $y\in K$ dominates
+$g$ eventually.
+
+In the extension by $\QQ$ consider arbitrary lists $D_i\subseteq L_{e_i}$
+with $|D_i|\le i+1$. Let $M_i$ be the maximum of $0$ and all entries
+of all words in rows strictly before $i$. We claim that for one
+floor $a\in V$, for every delay $q\in V$ and all sufficiently large
+$i$,
+\begin{equation}\label{row-test}
+ \begin{aligned}
+   (\forall t\in D_i)(\exists n\ge m_{i-1})\quad &
+       q(n)<m_i\ \text{ and }\\[-2pt]
+   &(\forall k\in[n,q(n)])\ \max\{M_i,t(k)\}\le a(k).
+ \end{aligned}
+\end{equation}
+The witness $n$ may depend on $t$.
+
+Indeed, fix a name for the lists and a tree forcing these constraints
+on their sizes and entries. At each node $s$ of length $i$ at or
+above the stem, for each successor $e$, decide $\dot D_i$ purely
+below $s\cat\langle e\rangle$ by Lemma~\ref{pure}. There the alphabet
+$\mathcal P(L_e)$ is fixed and finite. Work successively by levels,
+keeping the stems of the subtrees just used. The resulting tree
+gives a ground selector $S_s(e)$ at each such $s$, using the empty
+set off the successor set. Its size is bounded by $|s|+1$.
+Choose a floor $a\in V$ eventually above all the countably many
+$f_{S_s}$.
+
+Fix a ground delay $q$. Below any further subtree restrict all
+successor sets from its stem onward as follows. At $s$ choose $N_s>0$
+strictly above all lengths and all word entries of the earlier rows
+in $s$, with $f_{S_s}\le a$ on $[N_s,\infty)$. By
+Theorem~\ref{uf}(\ref{uf2}) retain a $\mathcal U$-large set of $e$
+for which
+\[
+ (\forall t\in S_s(e))\ W(t,f_{S_s},q,N_s).
+\]
+The intervals lie entirely in the new row. On each such interval
+$M_i<N_s\le k\le a(k)$, so the pruned tree forces \eqref{row-test}
+from its stem onward. Since the tree deciding the lists along its
+edges and the floor $a$ were fixed before $q$, density gives the
+claim for all old delays.
+
+In a further extension by a forcing with the Laver property, take
+a representing sequence $(t_i)_i$ for any $y\in K$. The finite
+alphabets $L_{e_i}$ belong as a sequence to the extension by $\QQ$.
+The choices are therefore caught by lists $D_i$ there of sizes at
+most $i+1$. The finite tests \eqref{row-test} still hold. On the
+interval for $t_i$ we have $y(k)\le\max\{M_i,t_i(k)\}$ by
+monotonicity of $t_i$. Since $m_{i-1}\to\infty$, this gives
+\eqref{slow}. In the extension by $\QQ$ itself singleton lists suffice.
+\end{proof}
+
+\section{The iteration and the contradiction}\label{model}
+
+Start from CH and put $\lambda=\omega_1^V$ and $\kk=\omega_2^V$.
+Form a countable support iteration of length $\kk$, writing $P_\xi$
+for the forcing up to $\xi$ and $V_\xi$ for the corresponding
+extension. At each $\xi<\kk$ work in $V_\xi$. If
+$\mathcal P(\omega)$ does not embed into $\lambda$, use the trivial
+forcing. Otherwise CH holds, since every ordinal below $\lambda$
+is still countable. In this case use the lottery sum
+\[
+ \{\mathbf 1\}\ \cup\ (\{\varnothing\}\times\QQ)\
+ \cup\ \bigl(\{a\in\Mon:a\ge\id\}\times\PP\bigr),
+\]
+with both forcings computed in $V_\xi$. Below the new top
+$\mathbf 1$, conditions with distinct first coordinates, called
+tags, are incompatible. Within a tag the order is that of the
+corresponding summand. Thus the generic chooses a tag and then
+gives a generic filter for that summand over $V_\xi$.
+All nonempty tags give copies of the same $\PP$. In any of these
+copies the generic label defines $F_a$ for every floor $a\in V_\xi$,
+regardless of the tag.
+
+Each iterand has size at most $\aleph_1$, is proper and has the
+Laver property. Indeed, in the sum one can first strengthen the
+condition to choose a tag and then apply the corresponding theorem
+in that summand. For properness, given a countable elementary
+submodel and a condition in it, make this choice in the submodel
+and restrict its dense sets to the chosen summand.
+By the iteration theorem and Proposition~\ref{size}, all prefixes
+preserve $\lambda$, CH holds in every $V_\xi$ for $\xi<\kk$, and
+$P_\kk$ is $\kk$-cc and preserves cardinals. Hence the size test
+succeeds at every stage. Each tail has the Laver property.
+
+In $V_\kk$ let $j_\xi$ be the tag chosen at stage $\xi$ and put
+\[
+ S_0=\{\xi<\kk:\cf\xi=\omega_1,\ j_\xi=\id\},\qquad
+ S_1=\{\xi<\kk:\cf\xi=\omega_1,\ j_\xi=\varnothing\}.
+\]
+Both sets meet every ground-model club by density. Given such a
+club and a condition, choose a point $\delta$ of the club of
+cofinality $\omega_1$ above the support of the condition. At
+$\delta$ insert a name for a condition in the summand with the prescribed
+tag, leaving the prefix unchanged. Since $\omega_1$ is preserved,
+$\delta$ still has cofinality $\omega_1$.
+
+To see that both sets are stationary, suppose $p$ forces that
+$\dot E$ is a club in $\kk$. For each $\alpha<\kk$ take a maximal
+antichain $A_\alpha$ below $p$ deciding
+$\min(\dot E\setminus(\alpha+1))$. Write $e_\alpha(u)$ for the
+value decided by $u\in A_\alpha$. By the chain condition,
+\[
+ \rho_E(\alpha)=\sup\{e_\alpha(u)+1:u\in A_\alpha\}<\kk.
+\]
+The nonzero limit ordinals $\delta<\kk$ with
+$\rho_E[\delta]\subseteq\delta$ form a ground-model club.
+For each such $\delta$, $p$ forces $\dot E\cap\delta$ to be
+unbounded in $\delta$ and hence $\delta\in\dot E$.
+
+For each limit $\delta\leq\kk$ of uncountable cofinality,
+\begin{equation}\label{eq:iteration-reals}
+ B\cap V_\delta=\bigcup_{\xi<\delta}(B\cap V_\xi).
+\end{equation}
+By CH at all stages $\xi<\kk$, $\cc\le\kk$ in $V_\kk$. If
+$F\subseteq B$ and $|F|<\kk$, choose $\eta<\kk$ with
+$F\subseteq V_\eta$. Take $\xi\in S_1$ above $\eta$.
+Apply Theorem~\ref{second} over $V_\xi$, with the tail from
+$V_{\xi+1}$ to $V_\kk$ as the further forcing. In $V_\kk$ we get a compact
+set $K$ such that
+\[
+ (\forall f\in F)(\exists y\in K)\quad
+ f\ls y\leq h_K,\qquad h_K(n)=\max_{y\in K}y(n).
+\]
+Thus $\kk\leq\bb\leq\dd\leq\cc\leq\kk$.
+
+\begin{lem}\label{reflection}
+In the final extension consider finitely many functions of finite
+arity with arguments and values in the two sorts $B$ and $\kk$.
+On a club of $\delta<\kk$, whenever $\cf\delta=\omega_1$, the
+sorts $B\cap V_\delta$ and $\delta$ are closed under the functions,
+and the restrictions to these sorts belong to $V_\delta$.
+\end{lem}
+\begin{proof}
+Fix names in $V$, working below a condition forcing the stated
+types or using default values elsewhere. For each $\xi<\kk$ fix
+a $P_\xi$-name enumerating $B\cap V_\xi$ by $\omega_1$.
+Restrict the input sorts to $B\cap V_\xi$ and $\xi$, using these
+enumerations and ground enumerations for the ordinal sort.
+The resulting tables of values are coded by at most $\aleph_1$
+names for ordinals below $\kk$ or for natural numbers.
+Choose maximal antichains deciding each entry, digit by digit
+for real values. The $\kk$-cc and countable supports give a
+ground bound $\rho(\xi)<\kk$ above $\xi$ on all the supports
+and all possible ordinal values in these tables. The tables can
+therefore be named over $P_{\rho(\xi)}$. Make these choices as
+one ground sequence.
+
+At a limit closure point $\delta$ of $\rho$ of cofinality
+$\omega_1$, let $T_\xi$ be the table for the input sorts
+$B\cap V_\xi$ and $\xi$. The sequence of names for $T_\xi$,
+$\xi<\delta$, is in $V_\delta$. By
+\eqref{eq:iteration-reals}, in $V_\delta$ we have
+\[
+ \bigcup_{\xi<\delta}(B\cap V_\xi)=B\cap V_\delta,
+ \qquad \bigcup_{\xi<\delta}\xi=\delta,
+ \qquad \bigcup_{\xi<\delta}T_\xi
+ =H\res D_\delta,
+\]
+where $D_\delta$ is the relevant finite product of the two sorts.
+The equality applies separately to each function. Since
+$\rho[\delta]\subseteq\delta$, all output ordinals are below
+$\delta$ and all output reals are in $V_\delta$.
+\end{proof}
+
+Suppose in the final model that $r$ is a rank at $\kk$.
+By monotonicity $r\res\Mon$ is cofinal, since every function
+is below its running maximum.
+
+\begin{lem}\label{delay}
+For each $a\in\Mon$ above the identity there are $i_a<\kk$
+and $q_a\ge\mathrm{id}$ such that
+\begin{equation}\label{window}
+ x\in\Mon,\quad r(x)\ge i_a
+  \quad\Longrightarrow\quad
+ (\forall^\infty n)(\exists k\in[n,q_a(n)])\ x(k)>a(k).
+\end{equation}
+\end{lem}
+\begin{proof}
+Suppose this fails for $a$. Choose $z(q,i)\in\Mon$ of rank
+at least $i$ with $G(z(q,i),a,q)$ for all $q\ge\mathrm{id}$
+and $i<\kk$. Extend to other inputs by a default value.
+Apply Lemma~\ref{reflection} to $r$ and $z$ and take
+$\delta$ in the club with $\delta\in S_0$, choosing $\delta$ large enough that $a\in V_\delta$.
+
+For each $i<\delta$ the set
+\[
+        Z_i=\{x\in\Mon\cap V_\delta:r(x)\ge i\}
+\]
+belongs to $V_\delta$ and satisfies \eqref{gaps} there.
+Indeed $z(q,i)$ belongs to that model for every eligible
+$q$ in it, and the test on these reals is absolute.
+At stage $\delta$ the tag is $\id$, so the generic label gives
+$F_a$ for our chosen $a\in V_\delta$. Put $T=F_a[D]$ in
+$V_{\delta+1}$. By the floor version of Theorem~\ref{main},
+in the final model we have
+\[
+ (\forall i<\delta)(\exists x\in Z_i)(\exists y\in T)\quad
+ x\ls y,
+ \qquad
+ (\forall y\in T)(\exists f\in B\cap V_\delta)\quad y\ls f.
+\]
+The second assertion uses the Laver property of the tail. Therefore
+\[
+ \delta\leq\sup_{y\in T}r(y),
+ \qquad
+ r[T]\subseteq\delta.
+\]
+Choose a countable $D\subseteq T$ with $\sup r[T]=\sup r[D]$.
+As $\operatorname{cf}(\delta)=\omega_1$,
+$\sup r[D]<\delta$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{headline}]
+Choose $i_a,q_a$ as in Lemma~\ref{delay} for each $a$,
+extending both maps by defaults. For each $i<\kk$ choose
+$x_i\in\Mon$ with $r(x_i)\ge i$. Apply Lemma~\ref{reflection}
+to these three maps and $r$. Take
+$\delta\in S_1$ in the resulting club. The empty tag at $\delta$
+selects $\QQ$ over $V_\delta$.
+
+Interpret the code from Theorem~\ref{second} in the final model.
+By reflection $x_i\in V_\delta$ for $i<\delta$, so \eqref{dominates}
+gives
+\[
+ (\forall i<\delta)(\exists y\in K)\quad x_i\ls y,
+ \qquad
+ \delta\leq\sup_{i<\delta}r(x_i)\leq\sup r[K].
+\]
+For each $y\in K$ take a floor $a\in V_\delta$ as in \eqref{slow}.
+This applies to every $y$ in the final interpretation of $K$ since
+the tail has the Laver property. By reflection $q_a\in V_\delta$
+and $i_a<\delta$, so
+$G(y,a,q_a)$ holds. By \eqref{window} this gives
+\[
+                     r(y)<i_a<\delta .
+\]
+Let $D\subseteq K$ be countable with $\sup r[K]=\sup r[D]$.
+Then
+\[
+ \delta\leq\sup r[K]=\sup r[D]<\delta,
+\]
+a contradiction. Thus there is no rank, and Lemma~\ref{top}
+rules out every Michael space.
+\end{proof}
+
+\subsection{The positive direction}
+
+\begin{prop}\label{positive}
+Under $\mathsf{CH}$ there is a regular $T_1$ Michael space.
+\end{prop}
+\begin{proof}
+We give a version of Michael's construction \cite{Michael,Moore}
+using finite sequences. Enumerate $B=\{g_\xi:\xi<\omega_1\}$.
+At step $\alpha<\omega_1$ enumerate
+\[
+ \{g_\xi:\xi\le\alpha\}\cup\{f_\xi:\xi<\alpha\}
+    =\{h_i:i<\omega\},\qquad
+ f_\alpha(n)=1+\max_{i\le n}h_i(n),
+\]
+allowing repetitions. Then $A=\{f_\alpha:\alpha<\omega_1\}$ has
+size $\aleph_1$ and
+\[
+ \{f\in A:f\ls g_\xi\}\subseteq\{f_\alpha:\alpha<\xi\}.
+\]
+
+Put $X=\Seq\cup A$. Isolate each $f\in A$. At $s\in\Seq$ use the base
+\[
+ U(s,m)=\{s\}\cup
+   \{t\in X:s\subsetneq t,\ t(|s|)>m\}\qquad(m<\omega).
+\]
+If $t\in U(s,m)\cap\Seq$ and $t\ne s$, then $U(t,0)\subseteq U(s,m)$. If $t\in\Seq\setminus U(s,m)$, then
+\[
+ U(t,k)\cap U(s,m)=\varnothing,\qquad
+ k=\begin{cases}
+     s(|t|),&t\subsetneq s,\\
+     0,&\text{otherwise}.
+    \end{cases}
+\]
+Also, for $s\subsetneq t$, $t\notin U(s,t(|s|))$.
+Thus $X$ is $T_1$ and has a clopen base.
+
+Given an open cover $\mathcal V$, choose $m_s<\omega$ and
+$V_s\in\mathcal V$ with $U(s,m_s)\subseteq V_s$ for each
+$s\in\Seq$. Define
+\[
+ T_0=\{\varnothing\},\qquad
+ T_{n+1}=\{s\cat\langle i\rangle:s\in T_n,\ i\le m_s\},
+ \qquad g(n)=\max_{s\in T_n}m_s .
+\]
+Each $T_n$ is finite and nonempty. For $f\in X\setminus\bigcup_s V_s$
+we have $f\in A$ and $f(n)\le m_{f\res n}$ for every $n$.
+Induction gives $f\res n\in T_n$, hence $f\le g$. Taking $g=g_\xi$,
+\[
+ X\setminus\bigcup_s V_s\subseteq\{f_\alpha:\alpha<\xi\}.
+\]
+Only countably many more members of $\mathcal V$ are needed.
+
+Finally $\Delta=\{(f,f):f\in A\}$ is discrete in $X\times B$.
+It is closed: for $s\in\Seq$, $y\in B$ and $k=|s|$,
+\[
+ \bigl(U(s,y(k))\times\{z\in B:z(k)=y(k)\}\bigr)\cap\Delta
+       =\varnothing,
+\]
+and if $f\in A$, $y\ne f$, then
+$\{f\}\times(B\setminus\{f\})$ misses $\Delta$.
+Since $|\Delta|=\aleph_1$, $X\times B$ is not Lindelöf.
+\end{proof}
+
+\begin{cor}\label{independence}
+If $\mathsf{ZFC}$ is consistent, the existence of a Michael space
+is independent of $\mathsf{ZFC}$, with or without the requirement
+that the space be regular and $T_1$.
+\end{cor}
+\begin{proof}
+By the relative consistency of $\mathsf{CH}$, we may start with
+$\mathsf{ZFC}+\mathsf{CH}$. Proposition~\ref{positive} gives a regular
+$T_1$ example there. Theorem~\ref{headline} forces nonexistence
+even without separation axioms.
+\end{proof}
+
+
+\subsection{Comparison with the Laver model}
+
+The negative direction gives a consistency answer to
+\cite[Question~7.2]{Jones}. There is also a direct distinction
+from the dichotomy in \cite[Theorem~1.2]{Jones}. In the extension
+by $\PP$ and after any further forcing with the Laver property,
+take $F=F_{\id}$ and write $F_n(u)=F(u)(n)$. Then
+the function $h(n)=\max_{u\in D} F_n(u)$ is unbounded over $V$,
+but on no infinite set does it dominate all old functions.
+
+Fix an old $g\in B$. To see that
+$Z_g=\{z\in\Mon:z\not\ls g\}$ satisfies \eqref{gaps} for $\id$,
+fix an old delay $q$. Put $v_{-1}=0$. For $j<\omega$ choose
+\[
+ \begin{aligned}
+  m_0&=0,& v_j&=1+\max\{v_{j-1},g(m_j)\},\\
+  n_j&=\max\{m_j,v_j\},& m_{j+1}&=q(n_j)+1 .
+ \end{aligned}
+\]
+Define $z(k)=v_j$ for $m_j\le k<m_{j+1}$. Then
+\[
+ z(m_j)>g(m_j),\qquad
+ k\in[n_j,q(n_j)]\ \Longrightarrow\ z(k)=v_j\le n_j\le k .
+\]
+In particular $z\in Z_g$ and $G(z,\id,q)$. By Theorem~\ref{main}(1)
+there are $z\in Z_g$ and $u\in D$ with $z\ls F(u)\le h$, so
+$h\not\ls g$.
+
+Now fix an infinite $A\subseteq\omega$ and, for $n\in A$, choose
+$u_n\in D$ with $F_n(u_n)=h(n)$. By compactness there are
+$u\in D$ and strictly increasing $n_j\in A$ such that
+$u_{n_j}\res j=u\res j$ for $j<\omega$. At length $i$, the
+prefixes with $j\ge i$ all equal $u\res i$. Thus
+\[
+ \bigl|\{u_{n_j}\res i:j<\omega\}\bigr|\le i+1.
+\]
+Apply Lemma~\ref{oldC} to the set of these inputs across the two
+Laver-property extensions. It gives $C\in\NN$ coded in $V$ with
+$u_{n_j}\in C$ for every $j$. Theorem~\ref{main}(2) gives an
+old $g$ with
+\[
+ h(n_j)=F_{n_j}(u_{n_j})\le g(n_j)<g(n_j)+1
+ \qquad(j<\omega).
+\]
+Consequently $h$ does not dominate $g+1$ on $A$ modulo finite.
+
+\section{Lean formalization}\label{lean}
+
+The formal proof of Theorem~\ref{headline} uses the lottery sum of
+Section~\ref{model}. The sentence \texttt{HeadlineF} asserts that
+one cardinal-preserving forcing forces both the cardinal equalities
+and the topological conclusion. Every model of
+$\mathsf{ZFC}+\mathsf{CH}$ satisfies this sentence. This formulation
+does not require an external generic filter over every model.
+
+For the first compact set the floor is a parameter of the map
+defined from the generic label. For the second, the formal proof
+constructs the ultrafilter of Theorem~\ref{uf} and verifies
+\eqref{dominates} and \eqref{slow} for the same compact set in the
+extension by the tail. The argument for the tags finds stages
+closed under a given ground-model function on $\kk$. In the
+first compact set argument one can also require that a given
+floor from the final model belong to the prefix extension.
+
+Let $\varphi$ assert the existence of a Lindelöf space whose
+product with $B$ is not Lindelöf. In its ambient type theory
+the development proves
+\[
+ \operatorname{Sat}(\mathsf{ZFC}+\varphi),\qquad
+ \operatorname{Sat}(\mathsf{ZFC}+\neg\varphi).
+\]
+It also proves nonderivability in both directions for each of
+the two conventions in Corollary~\ref{independence}.
+
+\noindent\begin{minipage}{\linewidth}
+The paths below are relative to \texttt{Michael/} in the
+\href{https://github.com/mezabarbarm/michael-problem/blob/main/certificado-lean-michael.zip}{source archive}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+\textit{Declaration} & \textit{File}\\
+\hline
+\texttt{theorem\_1\_1} & \texttt{Article/Main.lean}\\
+\texttt{insertion\_compact} & \texttt{First/GroundInsertionRealizeCompact.lean}\\
+\texttt{ground\_full\_ultrafilter} & \texttt{Ultra/GroundFullUltrafilter.lean}\\
+\texttt{slow\_compact\_after\_laver} & \texttt{Ultra/GroundSlowTail.lean}\\
+\texttt{hits\_tag\_above} & \texttt{Model/GroundSumTagCuts.lean}\\
+\texttt{hits\_tag\_with\_real} & \texttt{Model/GroundSumTagCuts.lean}\\
+\texttt{both\_compact\_cuts} & \texttt{Model/GroundMichaelAssemblySecondClosed.lean}\\
+\texttt{michael\_independent\_satisfiability} & \texttt{Model/GroundMichaelIndependence.lean}\\
+\texttt{michael\_hilbert\_independence} & \texttt{Model/GroundMichaelIndependence.lean}\\
+\hline
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+The archive includes instructions for reproducing the verification
+with Lean 4.36.0. The axiom reports for the main results list only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\appendix
+\section{Iteration facts}
+
+We use the countable support iteration theorem for proper forcings,
+the factorization of the tail, and preservation of the Laver property
+\cite[Corollary~3.19, Theorem~4.6 and Corollary~6.33]{Goldstern}.
+Each summand adds a real. For $\PP$ this follows from the
+unboundedness argument in Section~\ref{model}. For $\QQ$ the
+coordinatewise maximum of $K$ dominates the old functions by
+\eqref{dominates}. We include the cardinal and name calculations
+used in the reflection argument.
+
+Use fixed sets of representatives for names throughout, taking
+representatives of mixtures up to forced equality. All forcings
+are set forcings. Use separative quotients of the iterands.
+This leaves the generic extensions and the properties in
+question unchanged.
+For properness, a dense embedding, or the quotient map to the
+separative quotient, transfers predensity and master conditions
+by taking the maps in the countable model and lifting to common
+extensions. We may use preorders with equivalent conditions.
+A countable support condition $p$ of length $\gamma$ has
+countable support and $p\res\xi$ forces that $p(\xi)$ is an
+iterand condition, with the top used off its support. The order
+is coordinatewise as forced by the stronger prefixes. The
+resulting preorder is separative modulo equivalence. At the
+first failure of $p\le r$ one can strengthen the prefix and then
+the offending coordinate to be incompatible with $r$ there,
+retaining the later names of $p$.
+
+For $p\in P_\gamma$ and a single $P_\gamma$-generic filter,
+\begin{equation}\label{eq:generic-projections}
+ p\in G_\gamma
+ \quad\Longleftrightarrow\quad
+ (\forall\xi\in\operatorname{supp}(p))\;
+ p\res(\xi+1)\in G_{\xi+1}.
+\end{equation}
+The forward implication follows from completeness of the
+projections. Conversely, a condition $q$ forcing the right-hand
+side satisfies, modulo equivalence,
+\[
+ (\forall\xi\in\operatorname{supp}(p))\quad
+ q\res(\xi+1)\leq p\res(\xi+1),
+ \qquad\text{hence}\qquad q\leq p.
+\]
+The first implication uses separativity and completeness.
+
+
+A master for a countable elementary model $M$ forces the generic
+filter to meet every dense set in $M$ in a condition belonging
+to $M$. At stages in $M$ this property projects by pulling back
+dense sets. We take the iterand preorders
+to have underlying sets contained in $\omega_1$, with $0$ the
+top, whenever the preceding forcing makes their size at most
+$\aleph_1$. This coding is done by names.
+
+\begin{lem}\label{twins}
+Let $M,N$ be isomorphic countable elementary submodels of the
+same sufficiently large structure, with the iteration of length
+$\gamma$ a named parameter. Write $\sigma:M\to N$ for the
+isomorphism. Suppose $I$ is an initial segment of $M\cap\gamma$
+fixed pointwise by $\sigma$, and that it is also an initial
+segment of $N\cap\gamma$. In a $P_\gamma$-generic extension in
+which $G_\gamma$ meets the dense sets of $M$ in $M$, for each
+$\xi\in I$ and $p\in M\cap P_\gamma$ we have
+\begin{align*}
+ p\res\xi\in G_\xi&\ \Longleftrightarrow\
+                    \sigma(p)\res\xi\in G_\xi,\\
+ p\res(\xi+1)\in G_{\xi+1}&\ \Longleftrightarrow\
+                    \sigma(p)\res(\xi+1)\in G_{\xi+1}.
+\end{align*}
+If $I=M\cap\gamma=N\cap\gamma$ the equivalence holds also
+at $\gamma$.
+\end{lem}
+\begin{proof}
+The ordinals in $M\cap\omega_1$ are fixed, since every countable
+ordinal in an elementary model has all its predecessors there.
+Induct along $I$. All supports of conditions in $M$ are subsets
+of $M$, and their images are the corresponding supports in $N$.
+The first equivalence follows from the earlier successor
+equivalences by the projection observation. This also works for
+any member of $M\cap P_\xi$, by padding with the top.
+
+When both prefixes belong to $G_\xi$, the coordinate names
+evaluate to the same ordinal. Indeed the generic at $\xi$ meets
+in $M$ the dense set of conditions either incompatible with the
+prefix or extending it and deciding $p(\xi)$ as an ordinal below
+$\omega_1$. Choose such a decision in $G_\xi\cap M$.
+Its image belongs to $G_\xi$ by the first equivalence and forces
+the corresponding decision with the very same ordinal, by
+elementarity and the isomorphism. Hence the two coordinate values
+have identical membership in the iterand generic. This proves
+the successor equivalence. If the entire index sets coincide, use
+the projection observation once more.
+\end{proof}
+
+\begin{prop}\label{size}
+Assume CH. In a countable support iteration of length at most
+$\omega_2$ as above, with proper iterands forced to have size at
+most $\aleph_1$ and the Laver property, CH holds at all stages
+of index below $\omega_2$. The full poset is $\aleph_2$-cc and
+forces $\cc\le\aleph_2$. At every limit of uncountable cofinality
+the reals are the union of the reals at earlier stages.
+\end{prop}
+\begin{proof}
+For $\gamma<\omega_2$ fix an injection
+$\gamma\to\omega_1$ as a parameter. Consider countable elementary
+models with the iteration, this injection and one real name as
+distinguished elements. Use total names for functions in $B$,
+choosing names coded by sequences of deciding antichains.
+Use one fixed $H(\chi)$ large enough to contain all these names.
+There are at most $\aleph_1$ isomorphism types by CH, since the
+language is countable. For each type fix a representative model
+and its distinguished name. An isomorphism of these structures
+fixes every index of the iteration in its domain, by the injection.
+
+Let $\dot x$ be a real name and let $p\in P_\gamma$.
+Choose $M$ containing both and strengthen $p$ to an $M$-master.
+Let $N$ be its representative and $\sigma:M\to N$ the isomorphism.
+For each $n$, take $d_n\in G_\gamma\cap M$ deciding $\dot x(n)$.
+Lemma~\ref{twins} gives
+\[
+ d_n\in G_\gamma
+ \quad\Longleftrightarrow\quad
+ \sigma(d_n)\in G_\gamma,
+ \qquad
+ d_n\Vdash\dot x(n)=m
+ \quad\Longrightarrow\quad
+ \sigma(d_n)\Vdash\sigma(\dot x)(n)=m.
+\]
+Hence $\dot x^{G_\gamma}=\sigma(\dot x)^{G_\gamma}$.
+There are at most $\aleph_1$ representative names, so
+$P_\gamma\Vdash\mathfrak c\leq\aleph_1$ by density.
+Properness preserves $\omega_1$ and CH follows. In particular,
+iterands of size at most the current continuum can be coded on
+$\omega_1$ at each stage below $\omega_2$.
+
+For the chain condition, choose countable models $M_\eta$ with
+$p_\eta\in P_{\omega_2}$ distinguished, for $\eta<\omega_2$.
+Put $A_\eta=M_\eta\cap\omega_2$ and
+$S=\{\eta<\omega_2:\operatorname{cf}(\eta)=\omega_1\}$.
+For $\eta\in S$, $\sup(A_\eta\cap\eta)<\eta$. By Fodor's lemma
+this supremum is bounded by a fixed $\beta<\omega_2$ on a
+stationary subset of $S$. Since
+\[
+ |[\beta+1]^{\le\aleph_0}|\le(\aleph_1)^{\aleph_0}=\aleph_1
+\]
+by CH, one value of $A_\eta\cap\eta$ occurs on an unbounded set.
+Thus there is an unbounded $U\subseteq S$ and a fixed countable
+$I$ such that
+\[
+ (\forall\eta\in U)\quad A_\eta\cap\eta=I.
+\]
+Choose $\eta_\alpha\in U$, $\alpha<\omega_2$, recursively above
+$\sup\bigl(\bigcup_{\zeta<\alpha}A_{\eta_\zeta}\bigr)$ and all
+previous indices. Then, for $\zeta<\alpha$,
+\[
+ A_{\eta_\zeta}\cap A_{\eta_\alpha}
+ =A_{\eta_\zeta}\cap(A_{\eta_\alpha}\cap\eta_\alpha)=I.
+\]
+Moreover $I$ is an initial segment of each $A_{\eta_\alpha}$.
+Thin to one isomorphism type.
+
+For any two models $M,N$ remaining, the isomorphism fixes
+the root $I$ since it is an initial segment on both sides.
+Let $p$ and $\sigma(p)$ be their conditions. Put
+$\eta=\sup\{\xi+1:\xi\in I\}$. Let $q\le p$ be a master for $M$.
+By Lemma~\ref{twins} and \eqref{eq:generic-projections},
+\[
+ q\Vdash p\res\eta,\sigma(p)\res\eta\in G_\eta.
+\]
+Thus these two prefixes are compatible. Beyond $\eta$ their
+supports are disjoint. Combining them with a common extension of
+the prefixes gives $r\leq p,\sigma(p)$. This proves the chain condition.
+For shorter lengths one may pad with trivial forcings.
+
+Finally, at any limit $\gamma$ of uncountable cofinality take
+a name for a real and pass below a master for a countable model
+containing it. The decisions of its digits in that model which
+belong to the generic filter determine the real. All those ground
+conditions have supports bounded simultaneously below $\gamma$
+by the countability of the model. Membership in the generic
+filter for these conditions is read in that earlier extension.
+This proves continuity by density. At length $\omega_2$ it
+gives $\cc\le\aleph_2$ by the earlier CH conclusion.
+Properness and the chain condition together preserve cardinals.
+\end{proof}
+
+\section*{Acknowledgments}
+We thank Vinícius de Oliveira Rodrigues for helpful discussions in the early stages of this work and for his encouragement.
+
+\section*{Declaration of AI assistance}
+For several weeks we used OpenAI Codex, first with GPT-6 Astra and
+then with GPT-6.2 Astra, in collaboration with Fable to investigate
+Michael's problem. This work yielded partial results and others only
+tangentially related to the question, but no answer. When GPT-6.3 Astra
+became available, we gave it the results of those investigations.
+After about twelve hours, it produced the proposed proof of independence
+on which the manuscript is based. The authors take full responsibility for the content of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.35ex plus 0.1ex minus 0.1ex}
+
+\bibitem{Alster}
+K.~Alster,
+\href{https://doi.org/10.1090/S0002-9939-1990-0993736-9}
+{\emph{The product of a Lindelöf space with the space of irrationals
+under Martin's axiom}},
+Proc. Amer. Math. Soc. \textbf{110} (1990), 543--547.
+
+\bibitem{vanDouwen}
+E.~K.~van Douwen,
+\href{https://u.cs.biu.ac.il/~tsaban/COI/vD.pdf}
+{\emph{The integers and topology}},
+in \emph{Handbook of Set-Theoretic Topology}, K.~Kunen and
+J.~E.~Vaughan (eds.), North-Holland, Amsterdam, 1984, 111--167.
+
+\bibitem{Goldstern}
+M.~Goldstern,
+\href{https://dmg.tuwien.ac.at/goldstern/www/papers/tools.pdf}
+{\emph{Tools for your forcing construction}},
+in \emph{Set Theory of the Reals}, Israel Math. Conf. Proc.
+\textbf{6} (1992), 305--360.
+
+\bibitem{GNR}
+O.~Guzm\'an, F.~S.~Nieto-de la Rosa and U.~A.~Ramos-Garc\'ia,
+\emph{Properties of Laver forcing associated with a co-ideal,
+expressed via the Kat\v etov order},
+\href{https://arxiv.org/abs/2601.09061}{arXiv:2601.09061}, 2026.
+
+\bibitem{HO}
+S.~Horvath and T.~\"Ozalp,
+\emph{Laver ultrafilters},
+\href{https://arxiv.org/abs/2602.01478}{arXiv:2602.01478}, 2026.
+
+\bibitem{Jones}
+\href{https://hexagonmath.org/pdf/2611.00286v1}
+{\emph{A Michael space in the Laver model}},
+\href{https://hexagonmath.org/2611.00286v1}{Hexagon preprint 2611.00286v1}
+(2026), contributed by M.~Jones.
+
+\bibitem{Lawrence}
+L.~B.~Lawrence,
+\href{https://doi.org/10.1090/S0002-9939-1990-1021211-4}
+{\emph{The influence of a small cardinal on the product of a
+Lindelöf space and the irrationals}},
+Proc. Amer. Math. Soc. \textbf{110} (1990), 535--542.
+
+\bibitem{MartinezCelis}
+A.~Martínez-Celis,
+\href{https://doi.org/10.1016/j.topol.2024.108858}
+{\emph{Michael spaces and ultrafilters}},
+Topology Appl. \textbf{346} (2024), 108858.
+
+\bibitem{Michael}
+E.~Michael,
+\href{https://doi.org/10.1090/S0002-9904-1963-10931-3}
+{\emph{The product of a normal space and a metric space need not
+be normal}}, Bull. Amer. Math. Soc. \textbf{69} (1963), 375--376.
+
+\bibitem{Michael71}
+E.~A.~Michael,
+\href{https://www.numdam.org/item/CM_1971__23_2_199_0.pdf}
+{\emph{Paracompactness and the Lindelöf property in finite and
+countable Cartesian products}},
+Compositio Math. \textbf{23} (1971), 199--214.
+
+\bibitem{Miller}
+A.~W.~Miller,
+\href{https://people.math.wisc.edu/~awmille1/res/laver.pdf}
+{\emph{There are no $Q$-points in Laver's model for the Borel conjecture}},
+Proc. Amer. Math. Soc. \textbf{78} (1980), 103--106.
+
+\bibitem{Moore}
+J.~T.~Moore,
+\href{https://pi.math.cornell.edu/~justin/Ftp/MichaelProblem.pdf}
+{\emph{Some of the combinatorics related to Michael's problem}},
+Proc. Amer. Math. Soc. \textbf{127} (1999), 2459--2467.
+
+\bibitem{Rudin}
+M.~E.~Rudin,
+\href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf\#page=184}
+{\emph{Some conjectures}},
+in \emph{Open Problems in Topology}, J.~van Mill and G.~M.~Reed (eds.),
+North-Holland, Amsterdam, 1990, Chapter~10.
+
+\end{thebibliography}
+
+\end{document}

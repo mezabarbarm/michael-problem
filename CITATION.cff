@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please identify this manuscript as a working draft and include the commit you consulted."
+title: "The existence of Michael spaces is independent of ZFC"
+authors:
+  - family-names: Fernandes
+    given-names: Gabriel
+    affiliation: University of São Paulo
+  - family-names: Mezabarba
+    given-names: Renan Maneli
+    affiliation: State University of Santa Cruz
