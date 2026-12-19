@@ -1,5 +1,11 @@
 # Lean formalization of the independence of Michael’s problem
 
+The numbering below follows the [earlier manuscript](https://github.com/mezabarbarm/michael-problem/blob/68137df6ef7bd42bc21e3c9f1ca14bbe8ab19184/michael.tex#L1490).
+The formalization proves the main independence result. Its second forcing
+uses an ultrafilter under CH. The [current manuscript](../michael.tex#L1495)
+uses an ideal in ZFC and adds applications in Section 4 that are outside
+the scope of this formalization.
+
 The main entry point for Theorem 1.1 is [`Michael/Article/Main.lean`](Michael/Article/Main.lean).
 The declaration `theorem_1_1` gives a single forcing with both the
 cardinal and topological conclusions. The sentence `HeadlineF` expresses
@@ -30,7 +36,7 @@ Paths in this section are relative to `Michael/`.
   for `both_compact_cuts` and [`Model/GroundMichaelAssembly.lean`](Michael/Model/GroundMichaelAssembly.lean) for the
   final argument.
 
-Section 6 of the manuscript gives a shorter index. The correspondence
+Section 6 of the earlier manuscript gives a shorter index. The correspondence
 is at the level of statements and constructions. The exposition sometimes
 combines several formal results into one argument. Some additional lemmas
 in `Article/` isolate intermediate arguments under explicit hypotheses.
@@ -38,7 +44,7 @@ For example, [`Article/NamedAppendix.lean`](Michael/Article/NamedAppendix.lean) 
 `ProperName`. The proof of `theorem_1_1` verifies the iteration it uses
 from ZFC + CH. Its statement requires no such additional hypothesis.
 The comparison with the Laver model in Section 5 is a separate
-observation in the manuscript.
+observation in the earlier manuscript.
 
 ## Reproducing the checks
 
