@@ -2,9 +2,9 @@
 
 **[Gabriel Fernandes](mailto:fernandes@icmc.usp.br)** · **[Renan Maneli Mezabarba](mailto:rmmezabarba@uesc.br)**
 
-[![Download PDF](.github/assets/download-pdf.svg)](https://github.com/mezabarbarm/michael-problem/raw/refs/heads/main/michael.pdf)
+[![Download PDF](.github/assets/download-pdf.svg)](https://mezabarbarm.github.io/michael-problem/?download=1)
 
-[Read the manuscript](michael.pdf) · [LaTeX source](michael.tex) · [Lean formalization](lean/)
+[Read the manuscript](https://mezabarbarm.github.io/michael-problem/michael.pdf) · [LaTeX source](michael.tex) · [Lean formalization](lean/)
 
 **Working draft, December 2026.**
 
@@ -32,7 +32,9 @@ Start with [Theorem 1.1](lean/Michael/Article/Main.lean) or the [independence st
 
 ## Building the paper
 
-Run `pdflatex -halt-on-error michael.tex` twice from the repository root. The references are included in the source.
+Each push to `main` triggers [GitHub Actions](https://github.com/mezabarbarm/michael-problem/actions/workflows/paper.yml) to compile the manuscript and check its cross-references. After a successful build, [GitHub Pages](https://mezabarbarm.github.io/michael-problem/) serves the updated PDF at the same address.
+
+To build the paper locally, run `pdflatex -halt-on-error michael.tex` twice from the repository root. The references are included in the source.
 
 ## License
 
