@@ -1,0 +1,225 @@
+{
+  "repository": "https://github.com/SteveWmoc/boolean-valued-analysis",
+  "commit": "7c1ea826d8ee9be5ad4dab4b98597a3548e6b4c3",
+  "license": "Apache-2.0",
+  "author": "Steven Sabean",
+  "upstream_lean": "4.34.1",
+  "local_lean": "4.36.0",
+  "files": [
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Structure.lean",
+      "upstream_sha256": "37b4bdaa8be0cf35816b3c8e5e80619884fbbf8c373594ae0725b8bafaaf49f4",
+      "sha256": "4473ceb2cfb87d419f28422e42bada06527c580fe571dee905abaf58aa125c1c"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Lawful.lean",
+      "upstream_sha256": "a65542bf24345917a5a9003c461f968072421f272f3e5c1f017d248fc1ff82f2",
+      "sha256": "1d1d123fddd46a71449ec8fe6c971bec2299be1376de344bf8f4fe86bd0b9b93"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Relabel.lean",
+      "upstream_sha256": "8250d1c59f20e9208e7b964add952e1836878eb45a4a4d12857d07e72561fc3f",
+      "sha256": "fb4d44697ff847db9af2a0c7ef89315d84240e636968930296060036c266b39a"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Lift.lean",
+      "upstream_sha256": "aff36e7985b41d487c317f85a0aa4e231c5f78c920d341f812fb7f95e826229c",
+      "sha256": "16f0f61cf4a7d5a810f482a690ea3e217252c6ede5467a6b416691d6c5052add"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Substitution.lean",
+      "upstream_sha256": "93a9e3e20923f341884a3037aea4d7400d026dc7690aa04214e7a6aa594bf8f6",
+      "sha256": "62fb31887d831b3955ad6b9ade76a837d5c8461199edc711a65c02a879c041a1"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Soundness.lean",
+      "upstream_sha256": "70ae76c7013e00ae132259add1bdbde49b15aaf4d98ac630c72ce69e3be7cf5a",
+      "sha256": "5cae0a0ea89447a7bc1bd865704e1e0f2b99f916fdf72b4b4f63131fc6aae4f3"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Basic.lean",
+      "upstream_sha256": "5db7a2d91e76ea86544b83cde1b74a0ed7293d9d67564f63a25323ac6b81bdb5",
+      "sha256": "1c990eeded8087d9ed54961f2ef726a00b65659c2fcb68c242be4ffb8326a427"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Semantics.lean",
+      "upstream_sha256": "fb7af5b628da90c3be77a42a0d18a94a4ad8fe2dbef4100e04852e8d54c4d70c",
+      "sha256": "cee181f289aefea36fb7160491c7ae2503d8c3cc4eff3fbffa52076fd15a7871"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Equality.lean",
+      "upstream_sha256": "c43a5146db78f7a4e4bfd0dd8dc4000857293e3d006848f7edab71627795ace6",
+      "sha256": "e685f473b61b6764fd5b3345adaf3ce86f5c439eed6d0047fd93cd0c3e5a4c3f"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Extensional.lean",
+      "upstream_sha256": "9a9d3dcd0a64f23ae2890732f82a898610947d9bc43731e47a00c6b03e415b82",
+      "sha256": "26aa48e413fdef80785526be3b753b9d9d7e3f23ba4a186ce183aa5be2acd9d3"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Bounded.lean",
+      "upstream_sha256": "f3137ab0fc2f91e3a33b97961fead4a19d10ae32d1f73573c2c25d800d188d7e",
+      "sha256": "0231599cfd77207ca2b348d2dc3d3982420efe1deb61fc282ae4f4c62696c819"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Canonical.lean",
+      "upstream_sha256": "4eceb2b4998f367caf3fda7b4ce05d84f5335a8131bc554a52c3079840f00e26",
+      "sha256": "c9ea07668d796e69909ff452d67770326d140456cde11e9769e4e9c190083993"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Separated.lean",
+      "upstream_sha256": "f978b0c9c32fc802dc5d66c7bd9311dc41708825e9ff5ba5b6f783bd40f24658",
+      "sha256": "f8b40729520138f2bb51bfdce5eaae262a2308cb5c844e70776db3bbe7b4aba5"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Formula.lean",
+      "upstream_sha256": "66eac6d0c3ab5b2856a4de89195a50ed868ec53bd06b710536122cdc0c03e1bb",
+      "sha256": "cd5a18a669c36e0f5f191fd1eae81e5105cbf6ff7e8102b6bd21a3d7872e9b04"
+    },
+    {
+      "path": "BooleanValuedAnalysis/FirstOrder/Extensional.lean",
+      "upstream_sha256": "361b1c094813c5734dde12e362c976dd92c7de335569d5cb4b65080b754ab2de",
+      "sha256": "ff7e92089da0ebbc1263a45c18e1ddc170996281458bf3b7ed64cb05ada06c3e"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Lawful.lean",
+      "upstream_sha256": "b23de0b098e5f92a170e9220a35e3899775d4718fbc1a364abe38f359e19f4bd",
+      "sha256": "1a190b5ff855cbc0c4866d37a8b264f79a52a9057d04812cd3fe66b97a0088f5"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/SeparatedSemantics.lean",
+      "upstream_sha256": "63384b526219bf6d279b13f374ed247aabe3e62228fcd772c8e14cb7a21fe061",
+      "sha256": "03a894f68703356316df44510e4bc4896314b81f8b6f0419b3f9bed11dd7c6fa"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/LogicalSoundness.lean",
+      "upstream_sha256": "e80905fdfea89dc2197f61ec8114cbadfccec8ad46c51b9e145084a251949d70",
+      "sha256": "1a1bb5ac1cf95f15e9761d46d42f75cc1c92e15110da7df5afb8a9d7724c9dc5"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Lift.lean",
+      "upstream_sha256": "55749f91c41ef583a16132139d72a2e881eb50c68461d20c49628a9aa091f8b6",
+      "sha256": "9b7fc57ee1c3d67ee58c8fa5cb1590e8d6727cc1bb01fa6f09e9d5b5d1b9bb78"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/BoundedQuantifier.lean",
+      "upstream_sha256": "1e27c4e504a22fa7213c13b1bb174ee10558b9d9dd6a0e229e873352cd9a3bd1",
+      "sha256": "e2298317a4cdf5e8d54ea4cab584e2bfaba0189f34ac4335e57e7c83caae3867"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Substitution.lean",
+      "upstream_sha256": "804ce60b9fe73ef3d6111dbbae9e624179eac4222b24d5150e5a76ee1fbcd084",
+      "sha256": "cae7bd8d88a068d8e9b170bcbcd126a3a9bdfd7de53a86562bf6724776c054fe"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/BoundedQuantifierSemantics.lean",
+      "upstream_sha256": "bf723fcab021fe3945c2a39c10c265181d6c6dd983faaec088c360febb22b905",
+      "sha256": "545b9ab8d9f7e6bc16c602d0c34daf0f03840774edc7eab8ea419470381a262d"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Constructors.lean",
+      "upstream_sha256": "073f899d72258a589cac0ebbac554e3055c0777b670f02997930ea9e09773307",
+      "sha256": "329889ba78ac496bee4e67d78b722d87a64de5574e69d9c624cf518c14d2f3e7"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/BasicAxioms.lean",
+      "upstream_sha256": "18f7bb891046074b22e4ed9a21d3d4ed9d73d4db0f1bea15d116b57497f37012",
+      "sha256": "e54a3bf0a8605d42d59524da28a9610f45ad446dc243ebe748a0966f75a35dd9"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Separation.lean",
+      "upstream_sha256": "d8e2937c3802a64b734cb9f7b650a2f06b3240df4df9a6c81fb74cf8d71a471b",
+      "sha256": "fb90947f9bdc25a9539f971f596e50f433c3cd01444968b2fdc1271f8291cf33"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/SeparationSchema.lean",
+      "upstream_sha256": "622adbaf03ccdd0e5c3b2b75aa03d964c3ff21e93449a60cb30e024ac1752ef3",
+      "sha256": "6158fec9800354c8dfc91254fa144ff252f40f52123098e57c170a928dc21ab4"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Powerset.lean",
+      "upstream_sha256": "f2d6fddc539db406d16257a0dfce93452bcfde93753d12f09034fb738a211eb4",
+      "sha256": "7f3b5b0e9e928b979f85cc24480ea7ba178e6dcee9e8273ae37691d8570f398f"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/PowersetAxiom.lean",
+      "upstream_sha256": "460aa5d04a2c5a67b405e5a36998b7021cf06026ccf8fd9e995c7ddaf47931d3",
+      "sha256": "64202dd9de01f7308df921470656c1f5de11ff37bb711a44a239b57b543f7255"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Infinity.lean",
+      "upstream_sha256": "33676c127c2c51ba8775a3b73084115a5642a1516be50f65db6d3d4815d4168f",
+      "sha256": "b2ff3528190308b8a8789a22ff600ba9eb0c13bfcd8c971a910baf12a060d18e"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Foundation.lean",
+      "upstream_sha256": "19a5b3d9f8006b3b552258e787a644c6a7ba31237562dc0df71d734d6fa04172",
+      "sha256": "b74efe7835b3f5717e4d9c449aa6f986c6dd3f85f71ea90091e0f2bdf8e2d06e"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Mixing.lean",
+      "upstream_sha256": "8897c30e49eeaca8cfa72c95fee184556dec98ae64a00f005b5e849db76853fd",
+      "sha256": "dbee5f4f4a3e91843f59994c59c81801dfdd3c64d467ecbb08d51a5f6d559b74"
+    },
+    {
+      "path": "BooleanValuedAnalysis/Maximum.lean",
+      "upstream_sha256": "69e64e926515af8c2b09af099375102408b08bcecb0f446590aa7aa8cd2aa97a",
+      "sha256": "373f0be03ae5e4798b0a64d81b1acf5da0d2c79d3123769af736e8e4f30d0a52"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Collection.lean",
+      "upstream_sha256": "1a4631ada01ef93a9b04af6730ec3b8d57de0bfb2419098c65de239de6d642c2",
+      "sha256": "c6a3de018a079d40492d155aaed2442dbe51719fe97aced5ecd412bf208fb7f0"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/CollectionSchema.lean",
+      "upstream_sha256": "3b64fbf9ad3df4e6f1a2cbc4486f7838101ac5df4282c9c5aa05b23f2dcb91eb",
+      "sha256": "b8b60bddafc31dc985af66c7e00b086b6ff02bc1881efe45d664c350d008f7db"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Relabel.lean",
+      "upstream_sha256": "1794d74f293cdd558fc1616cabd155f46b7f8626040319a0225a8db5744f5fb4",
+      "sha256": "d43f0c3a657c626830dcaa0fffbbad874f0116ae49ad963eaea4c6833efa68dc"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Replacement.lean",
+      "upstream_sha256": "cb7e250c15f5532c70009638148ab333d1b60d2dc761520d77e22098589c9346",
+      "sha256": "4ac98d3ca6013a464c985b03b3ec9f2b18afe1284bf7af2cb077f3059b352008"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/ReplacementSchema.lean",
+      "upstream_sha256": "e1278bd639829348ed938bc3d230f297b5731eb92cba701d7ae1ebce337a1c33",
+      "sha256": "f0fd4f991fb329ae8dca279bbfc6ec41a10739c890d57a25cc28dcdc54d13b55"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Transfer.lean",
+      "upstream_sha256": "173210a4961ae6692b1a78817bcc1f4c5255198e41e43b73e4af79a8914da996",
+      "sha256": "c0fb42da6bd71a97a87ee9825aeae33f2a9bd00f2df6ca5048df3be55571c858"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/Choice.lean",
+      "upstream_sha256": "3e306a00bbaa06e3bc63de510c100ae43c6be08c08357813051b39bb4fdda89f",
+      "sha256": "cb47a2539ae1d7ef3f290287a7291f67120d7062cecf843695ec5dc03787d7a0"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZF/ChoiceAxiom.lean",
+      "upstream_sha256": "5e02e0b6cf8fd7243eb08b62057c4a78bea1e13105d36a01fc101288ed35e4b1",
+      "sha256": "29d4285ba76c568617e169ec8c7a8ec0c10227c271ba6218526cde67356beacc"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/ZFC/Transfer.lean",
+      "upstream_sha256": "975a57f39c7b9d0a2bf0465fff3a42a62244f2d8f97c00936df4de079e3783d5",
+      "sha256": "d3730af838249d05910f1ab977a14b86155fc6ed9e6562b651961fa4dd013954"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Ground.lean",
+      "upstream_sha256": "4ef365cf230add4bfb05986d79e44a69690bb52641b448788e97b1fb917ab09f",
+      "sha256": "9063152511385d39713a06c25b0f0fb107de3a5adc6b985327c544e751766de9"
+    },
+    {
+      "path": "BooleanValuedAnalysis/SetTheory/Delta0.lean",
+      "upstream_sha256": "b26e61f11da0a0f57f73c0c1a0b992a41608b45e66568b1c4908de03a0262fb6",
+      "sha256": "2ef7e2055b0ad4d1da9fd38fefba6dff87fff43ec0449f25aa362eb288dd171d"
+    }
+  ]
+}

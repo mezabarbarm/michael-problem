@@ -1,0 +1,1436 @@
+--- a/BooleanValuedAnalysis/FirstOrder/Structure.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Structure.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import Mathlib.ModelTheory.Syntax
+-import Mathlib.Order.CompleteBooleanAlgebra
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import Mathlib.ModelTheory.Syntax
++public import Mathlib.Order.CompleteBooleanAlgebra
+ 
+ /-!
+ # Boolean-valued first-order structures
+@@ -19,6 +23,8 @@
+ and relations respect it belong to a separate semantic layer. This separation
+ keeps realization independent of later extensionality requirements.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Lawful.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Lawful.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Structure
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Structure
+ 
+ /-!
+ # Lawful Boolean-valued first-order structures
+@@ -17,6 +21,8 @@
+ Lawfulness is a separate proposition so that raw realization does not require
+ proof fields and the same carrier may support several interpretations.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Relabel.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Relabel.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Structure
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Structure
+ 
+ /-!
+ # Relabeling in Boolean-valued first-order structures
+@@ -16,6 +20,8 @@
+ interpretation data in `Structure`; none of the equality or congruence laws from
+ `LawfulStructure` are needed.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x y
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Lift.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Lift.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Relabel
+-import Mathlib.Tactic
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Relabel
++public import Mathlib.Tactic.SplitIfs
+ 
+ /-!
+ # Lifting in Boolean-valued first-order structures
+@@ -17,6 +21,8 @@
+ relabeling, this is exact structural bookkeeping and requires only `Structure`,
+ not the laws collected in `LawfulStructure`.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Substitution.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Substitution.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Relabel
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Relabel
+ 
+ /-!
+ # Substitution in Boolean-valued first-order structures
+@@ -16,6 +20,8 @@
+ only the interpretation data in `Structure`; none of the equality or congruence
+ laws from `LawfulStructure` are needed.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x y
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Soundness.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Soundness.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Lawful
+-import BooleanValuedAnalysis.FirstOrder.Lift
+-import BooleanValuedAnalysis.FirstOrder.Substitution
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Lawful
++public import BooleanValuedAnalysis.FirstOrder.Lift
++public import BooleanValuedAnalysis.FirstOrder.Substitution
+ 
+ /-!
+ # Boolean-valued first-order logical soundness
+@@ -24,6 +28,8 @@
+ `LawfulStructure`; the derivation kernel and the non-equality logical axioms
+ need only a complete Boolean algebra.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x y
+ 
+--- a/BooleanValuedAnalysis/Basic.lean
++++ b/BooleanValuedAnalysis/Basic.lean
+@@ -3,6 +3,10 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Steven Sabean
+ -/
++
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
+ 
+ /-!
+ # Boolean-valued pre-sets
+@@ -13,6 +17,8 @@
+ 
+ Boolean-valued equality and membership will be introduced in later files.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Semantics.lean
++++ b/BooleanValuedAnalysis/Semantics.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import Mathlib.Order.CompleteBooleanAlgebra
+-import BooleanValuedAnalysis.Basic
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import Mathlib.Order.CompleteBooleanAlgebra
++public import BooleanValuedAnalysis.Basic
+ 
+ /-!
+ # Boolean-valued equality and membership
+@@ -18,6 +22,8 @@
+ of the truth values that `x` equals one of the children of `y`, weighted by the
+ coefficient attached to that child.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Equality.lean
++++ b/BooleanValuedAnalysis/Equality.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Semantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Semantics
+ 
+ /-!
+ # Basic laws of Boolean-valued equality
+@@ -13,6 +17,8 @@
+ symmetry, transitivity, and substitution for the atomic relations of equality
+ and membership.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Extensional.lean
++++ b/BooleanValuedAnalysis/Extensional.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Equality
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Equality
+ 
+ /-!
+ # Extensional Boolean-valued predicates
+@@ -13,6 +17,8 @@
+ Boolean-valued predicates. Equality and membership in either argument provide
+ the fundamental examples.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Bounded.lean
++++ b/BooleanValuedAnalysis/Bounded.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Extensional
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Extensional
+ 
+ /-!
+ # Bounded quantifiers in the Boolean-valued universe
+@@ -14,6 +18,8 @@
+ are shown to agree with quantification over the whole Boolean-valued universe
+ restricted by Boolean-valued membership.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Canonical.lean
++++ b/BooleanValuedAnalysis/Canonical.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Bounded
+-import Mathlib.SetTheory.ZFC.PSet
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Bounded
++public import Mathlib.SetTheory.ZFC.PSet
+ 
+ /-!
+ # Canonical names for ground-model pre-sets
+@@ -17,6 +21,8 @@
+ It also proves that canonical names preserve and, over a nontrivial Boolean
+ algebra, reflect ground-model extensional equality and membership.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Separated.lean
++++ b/BooleanValuedAnalysis/Separated.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Canonical
+-import Mathlib.Data.Quot
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Canonical
++public import Mathlib.Data.Quot
+ 
+ /-!
+ # The separated Boolean-valued universe
+@@ -14,6 +18,8 @@
+ The quotient retains the full Boolean values of equality and membership; only the
+ `⊤`-fiber of Boolean equality is collapsed to ordinary Lean equality.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Formula.lean
++++ b/BooleanValuedAnalysis/Formula.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Semantics
+-import BooleanValuedAnalysis.FirstOrder.Structure
+-import Mathlib.ModelTheory.Syntax
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Semantics
++public import BooleanValuedAnalysis.FirstOrder.Structure
++public import Mathlib.ModelTheory.Syntax
+ 
+ /-!
+ # First-order formulas in the Boolean-valued universe
+@@ -16,6 +20,8 @@
+ structure. The established set-theoretic API is retained as a specialization of
+ the generic term and formula semantics.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/FirstOrder/Extensional.lean
++++ b/BooleanValuedAnalysis/FirstOrder/Extensional.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Lawful
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Lawful
+ 
+ /-!
+ # Extensionality of Boolean-valued first-order formulas
+@@ -17,6 +21,8 @@
+ equivalence of the two truth values. The meet of all pointwise equality values
+ then yields the canonical assignment-extensionality theorem.
+ -/
++
++@[expose] public section
+ 
+ universe u₁ u₂ v w x
+ 
+--- a/BooleanValuedAnalysis/SetTheory/Lawful.lean
++++ b/BooleanValuedAnalysis/SetTheory/Lawful.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.Extensional
+-import BooleanValuedAnalysis.FirstOrder.Extensional
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.Extensional
++public import BooleanValuedAnalysis.FirstOrder.Extensional
+ 
+ /-!
+ # Lawfulness of the Boolean-valued set-theory structure
+@@ -15,6 +19,8 @@
+ sets satisfies the equality and congruence laws. It then specializes generic
+ term and formula extensionality to the set-theoretic semantics.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/SeparatedSemantics.lean
++++ b/BooleanValuedAnalysis/SetTheory/SeparatedSemantics.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Separated
+-import BooleanValuedAnalysis.SetTheory.Lawful
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Separated
++public import BooleanValuedAnalysis.SetTheory.Lawful
+ 
+ /-!
+ # Formula semantics on the separated Boolean-valued universe
+@@ -15,6 +19,8 @@
+ membership are the full descended Boolean values from M005; no raw quotient
+ representatives are selected to evaluate formulas.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/LogicalSoundness.lean
++++ b/BooleanValuedAnalysis/SetTheory/LogicalSoundness.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Soundness
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Soundness
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+ 
+ /-!
+ # Logical soundness for Boolean-valued set theory
+@@ -20,6 +24,8 @@
+ fragment and assigning the name “Transfer Principle” remains a later
+ milestone.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/Lift.lean
++++ b/BooleanValuedAnalysis/SetTheory/Lift.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.FirstOrder.Lift
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.FirstOrder.Lift
+ 
+ /-!
+ # Lifting of Boolean-valued set-theoretic formulas
+@@ -14,6 +18,8 @@
+ first-order structures to raw Boolean-valued sets and the language of pure set
+ theory.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/BoundedQuantifier.lean
++++ b/BooleanValuedAnalysis/SetTheory/BoundedQuantifier.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.SetTheory.Lift
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.SetTheory.Lift
+ 
+ /-!
+ # Syntactic set-bounded quantifiers
+@@ -18,6 +22,8 @@
+ The bound set term is lifted across the freshly introduced binder; no parallel
+ formula representation or project-specific substitution operation is used.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/Substitution.lean
++++ b/BooleanValuedAnalysis/SetTheory/Substitution.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.FirstOrder.Substitution
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.FirstOrder.Substitution
+ 
+ /-!
+ # Substitution of Boolean-valued set-theoretic formulas
+@@ -14,6 +18,8 @@
+ first-order structures to raw Boolean-valued sets and the language of pure set
+ theory.
+ -/
++
++@[expose] public section
+ 
+ universe u v w x
+ 
+--- a/BooleanValuedAnalysis/SetTheory/BoundedQuantifierSemantics.lean
++++ b/BooleanValuedAnalysis/SetTheory/BoundedQuantifierSemantics.lean
+@@ -4,10 +4,14 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Bounded
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
+-import BooleanValuedAnalysis.SetTheory.Lawful
+-import BooleanValuedAnalysis.SetTheory.Substitution
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Bounded
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
++public import BooleanValuedAnalysis.SetTheory.Lawful
++public import BooleanValuedAnalysis.SetTheory.Substitution
+ 
+ /-!
+ # Weighted semantics for syntactic set-bounded quantifiers
+@@ -19,6 +23,8 @@
+ semantics. The same bridge gives semantic compatibility with Mathlib-native
+ free-variable substitution.
+ -/
++
++@[expose] public section
+ 
+ universe u v w x
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Constructors.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Constructors.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Bounded
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Bounded
+ 
+ /-!
+ # Direct Boolean-valued set constructors for basic ZF axioms
+@@ -13,6 +17,8 @@
+ pairing, and union. It also isolates the semantic extensionality theorem that
+ identifies Boolean-valued equality with universal agreement of membership.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/BasicAxioms.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/BasicAxioms.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+-import BooleanValuedAnalysis.SetTheory.ZF.Constructors
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++public import BooleanValuedAnalysis.SetTheory.ZF.Constructors
+ 
+ /-!
+ # First Boolean-valid ZF axioms
+@@ -17,6 +21,8 @@
+ directly as raw Boolean-valued names; no maximum-principle smallness hypothesis
+ is used.
+ -/
++
++public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Separation.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Separation.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Bounded
+-import BooleanValuedAnalysis.SetTheory.Lawful
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Bounded
++public import BooleanValuedAnalysis.SetTheory.Lawful
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+ 
+ /-!
+ # Boolean-valued Separation
+@@ -15,6 +19,8 @@
+ existing Boolean-valued name.  No maximum-principle witness extraction or
+ Boolean-algebra smallness assumption is needed.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/SeparationSchema.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/SeparationSchema.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
+-import BooleanValuedAnalysis.SetTheory.Lift
+-import BooleanValuedAnalysis.SetTheory.ZF.Separation
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
++public import BooleanValuedAnalysis.SetTheory.Lift
++public import BooleanValuedAnalysis.SetTheory.ZF.Separation
+ 
+ /-!
+ # First-order Separation schema
+@@ -19,6 +23,8 @@
+ 
+ Free variables of `φ` remain parameters of the schema instance.
+ -/
++
++public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Powerset.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Powerset.lean
+@@ -4,9 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Constructors
+-import BooleanValuedAnalysis.SetTheory.ZF.Separation
+-import Mathlib.Logic.Small.Basic
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.Constructors
++public import BooleanValuedAnalysis.SetTheory.ZF.Separation
++public import Mathlib.Logic.Small.Basic
+ 
+ /-!
+ # Boolean-valued powersets
+@@ -19,6 +23,8 @@
+ remain private implementation details.  No maximum-principle or Zorn machinery
+ is imported.
+ -/
++
++public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/PowersetAxiom.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/PowersetAxiom.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
+-import BooleanValuedAnalysis.SetTheory.ZF.Powerset
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
++public import BooleanValuedAnalysis.SetTheory.ZF.Powerset
+ 
+ /-!
+ # Boolean validity of the ZF powerset axiom
+@@ -14,6 +18,8 @@
+ in the existing Mathlib first-order syntax and proves raw and separated Boolean
+ validity under the local smallness hypothesis required by the constructor.
+ -/
++
++public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Infinity.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Infinity.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
+ 
+ /-!
+ # Boolean-valued Infinity
+@@ -17,6 +21,8 @@
+ No `Small`, `Shrink`, maximum-principle, Zorn, or quotient-representative
+ machinery is needed.
+ -/
++
++public section
+ 
+ universe u v
+ 
+@@ -97,7 +103,7 @@
+ 
+ /-- The finite von Neumann name `n`, obtained by iterating direct successor from
+ `∅`. -/
+-def natName : ℕ → BVSet.{u, v} 𝔹
++@[expose] def natName : ℕ → BVSet.{u, v} 𝔹
+   | 0 => ∅
+   | n + 1 => succ (natName n)
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Foundation.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Foundation.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
+ 
+ /-!
+ # Boolean-valued Foundation
+@@ -16,6 +20,8 @@
+ `Shrink`, Zorn, or quotient representative selection.
+ -/
+ 
++public section
++
+ universe u v
+ 
+ namespace BooleanValued
+@@ -24,7 +30,7 @@
+ variable {𝔹 : Type v} [CompleteBooleanAlgebra 𝔹]
+ 
+ /-- Boolean value that `y` is membership-disjoint from `x`. -/
+-def foundationDisjointValue (y x : BVSet.{u, v} 𝔹) : 𝔹 :=
++@[expose] def foundationDisjointValue (y x : BVSet.{u, v} 𝔹) : 𝔹 :=
+   ⨅ z : BVSet.{u, v} 𝔹, mem z y ⇨ (mem z x)ᶜ
+ 
+ /-- Boolean value contributed by `y` as a membership-minimal member of `x`. -/
+--- a/BooleanValuedAnalysis/Mixing.lean
++++ b/BooleanValuedAnalysis/Mixing.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Bounded
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Bounded
+ 
+ /-!
+ # Mixing Boolean-valued sets
+@@ -22,6 +26,8 @@
+ partition of an arbitrary Boolean value `b`. Coverage of `b` is kept separate
+ from the overlap-compatibility hypothesis used by the core mixing proof.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/Maximum.lean
++++ b/BooleanValuedAnalysis/Maximum.lean
+@@ -4,11 +4,15 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Extensional
+-import BooleanValuedAnalysis.Mixing
+-import BooleanValuedAnalysis.SetTheory.Lawful
+-import Mathlib.Logic.Small.Basic
+-import Mathlib.Order.Zorn
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Extensional
++public import BooleanValuedAnalysis.Mixing
++public import BooleanValuedAnalysis.SetTheory.Lawful
++public import Mathlib.Logic.Small.Basic
++public import Mathlib.Order.Zorn
+ 
+ /-!
+ # Maximum principle for Boolean-valued predicates
+@@ -32,6 +36,8 @@
+ only in the metatheory, through Zorn's lemma and the small-type reindexing
+ machinery.
+ -/
++
++public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Collection.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Collection.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Maximum
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Maximum
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
+ 
+ /-!
+ # Boolean-valued Collection
+@@ -19,6 +23,8 @@
+ classical-choice boundary of the M004 maximum principle.  It does not assert
+ the object-language Axiom of Choice.
+ -/
++
++@[expose] public section
+ 
+ universe u v w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/CollectionSchema.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/CollectionSchema.lean
+@@ -4,8 +4,13 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Collection
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import Mathlib.Tactic.FinCases
++public import BooleanValuedAnalysis.SetTheory.ZF.Collection
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+ 
+ /-!
+ # First-order Collection schema
+@@ -18,6 +23,8 @@
+ 
+ Free variables remain schema parameters.
+ -/
++
++public section
+ 
+ universe u v w
+ 
+@@ -63,13 +70,13 @@
+ variable {𝔹 : Type v} [CompleteBooleanAlgebra 𝔹]
+ variable {α : Type w}
+ 
+-private def emptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
++def collectionSchemaEmptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
+   fun i => Fin.elim0 i
+ 
+ private theorem formulaTruth_eq_truth
+     (ψ : Formula α) (assignment : α → BVSet.{u, v} 𝔹) :
+-    formulaTruth ψ assignment = truth ψ assignment emptyBound := by
+-  unfold formulaTruth BooleanValued.FirstOrder.Formula.truth truth emptyBound
++    formulaTruth ψ assignment = truth ψ assignment collectionSchemaEmptyBound := by
++  unfold formulaTruth BooleanValued.FirstOrder.Formula.truth truth collectionSchemaEmptyBound
+   rfl
+ 
+ private theorem truth_liftAt_one_zero_two
+@@ -77,8 +84,8 @@
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a x y : BVSet.{u, v} 𝔹) :
+     truth (φ.liftAt 1 0) assignment
+-        (Fin.snoc (Fin.snoc (Fin.snoc emptyBound a) x) y) =
+-      collectionFormulaValue φ assignment emptyBound x y := by
++        (Fin.snoc (Fin.snoc (Fin.snoc collectionSchemaEmptyBound a) x) y) =
++      collectionFormulaValue φ assignment collectionSchemaEmptyBound x y := by
+   rw [truth_liftAt φ assignment _ (Nat.zero_le 2)]
+   apply congrArg (truth φ assignment)
+   funext i
+@@ -90,8 +97,8 @@
+     (a b x y : BVSet.{u, v} 𝔹) :
+     truth (φ.liftAt 2 0) assignment
+         (Fin.snoc
+-          (Fin.snoc (Fin.snoc (Fin.snoc emptyBound a) b) x) y) =
+-      collectionFormulaValue φ assignment emptyBound x y := by
++          (Fin.snoc (Fin.snoc (Fin.snoc collectionSchemaEmptyBound a) b) x) y) =
++      collectionFormulaValue φ assignment collectionSchemaEmptyBound x y := by
+   rw [truth_liftAt φ assignment _ (Nat.zero_le 2)]
+   apply congrArg (truth φ assignment)
+   funext i
+@@ -101,9 +108,9 @@
+     (φ : BoundedFormula α 2)
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+-    truth (collectionAntecedent φ) assignment (Fin.snoc emptyBound a) =
++    truth (collectionAntecedent φ) assignment (Fin.snoc collectionSchemaEmptyBound a) =
+       BVSet.boundedForall a
+-        (fun x => ⨆ y, collectionFormulaValue φ assignment emptyBound x y) := by
++        (fun x => ⨆ y, collectionFormulaValue φ assignment collectionSchemaEmptyBound x y) := by
+   unfold collectionAntecedent
+   rw [BoundedFormula.truth_boundedForall_eq_boundedForall]
+   congr 1
+@@ -117,11 +124,11 @@
+     (φ : BoundedFormula α 2)
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+-    truth (collectionConclusion φ) assignment (Fin.snoc emptyBound a) =
++    truth (collectionConclusion φ) assignment (Fin.snoc collectionSchemaEmptyBound a) =
+       ⨆ b : BVSet.{u, v} 𝔹,
+         BVSet.boundedForall a
+           (fun x => BVSet.boundedExists b
+-            (collectionFormulaValue φ assignment emptyBound x)) := by
++            (collectionFormulaValue φ assignment collectionSchemaEmptyBound x)) := by
+   unfold collectionConclusion
+   simp only [exF, truth_ex]
+   congr 1
+@@ -142,11 +149,11 @@
+       ⨅ a : BVSet.{u, v} 𝔹,
+         BVSet.boundedForall a
+             (fun x => ⨆ y,
+-              collectionFormulaValue φ assignment emptyBound x y) ⇨
++              collectionFormulaValue φ assignment collectionSchemaEmptyBound x y) ⇨
+           ⨆ b : BVSet.{u, v} 𝔹,
+             BVSet.boundedForall a
+               (fun x => BVSet.boundedExists b
+-                (collectionFormulaValue φ assignment emptyBound x)) := by
++                (collectionFormulaValue φ assignment collectionSchemaEmptyBound x)) := by
+   rw [formulaTruth_eq_truth]
+   simp only [collectionInstance, allF, truth_all, truth_imp]
+   congr 1
+@@ -165,9 +172,9 @@
+   apply le_iInf
+   intro a
+   rw [le_himp_iff]
+-  apply le_iSup_of_le (collectFormula a φ assignment emptyBound)
++  apply le_iSup_of_le (collectFormula a φ assignment collectionSchemaEmptyBound)
+   simpa only [top_inf_eq] using
+-    collection_formula_le_collectFormula a φ assignment emptyBound
++    collection_formula_le_collectFormula a φ assignment collectionSchemaEmptyBound
+ 
+ /-- Collection is also top-valued on the separated carrier for every free
+ assignment obtained from raw parameters. -/
+--- a/BooleanValuedAnalysis/SetTheory/Relabel.lean
++++ b/BooleanValuedAnalysis/SetTheory/Relabel.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.FirstOrder.Relabel
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.FirstOrder.Relabel
+ 
+ /-!
+ # Relabeling of Boolean-valued set-theoretic formulas
+@@ -14,6 +18,8 @@
+ first-order structures to raw Boolean-valued sets and the language of pure set
+ theory.
+ -/
++
++@[expose] public section
+ 
+ universe u v w x
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Replacement.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Replacement.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Collection
+-import BooleanValuedAnalysis.SetTheory.ZF.Separation
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.Collection
++public import BooleanValuedAnalysis.SetTheory.ZF.Separation
+ 
+ /-!
+ # Boolean-valued Replacement
+@@ -16,6 +20,8 @@
+ the relevant Boolean region.  Separating the collected codomain by the range
+ predicate therefore yields the exact functional image.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/ReplacementSchema.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/ReplacementSchema.lean
+@@ -4,9 +4,14 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.Relabel
+-import BooleanValuedAnalysis.SetTheory.ZF.Replacement
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import Mathlib.Tactic.FinCases
++public import BooleanValuedAnalysis.SetTheory.Relabel
++public import BooleanValuedAnalysis.SetTheory.ZF.Replacement
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+ 
+ /-!
+ # First-order Replacement schema
+@@ -19,6 +24,8 @@
+ Free variables remain schema parameters.  The proof constructs the exact range
+ by M009 Separation of the M016 collecting name.
+ -/
++
++public section
+ 
+ universe u v w
+ 
+@@ -95,13 +102,13 @@
+ variable {𝔹 : Type v} [CompleteBooleanAlgebra 𝔹]
+ variable {α : Type w}
+ 
+-private def emptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
++def replacementSchemaEmptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
+   fun i => Fin.elim0 i
+ 
+ private theorem formulaTruth_eq_truth
+     (ψ : Formula α) (assignment : α → BVSet.{u, v} 𝔹) :
+-    formulaTruth ψ assignment = truth ψ assignment emptyBound := by
+-  unfold formulaTruth BooleanValued.FirstOrder.Formula.truth truth emptyBound
++    formulaTruth ψ assignment = truth ψ assignment replacementSchemaEmptyBound := by
++  unfold formulaTruth BooleanValued.FirstOrder.Formula.truth truth replacementSchemaEmptyBound
+   rfl
+ 
+ private theorem truth_pairFormula
+@@ -110,7 +117,7 @@
+     (boundAssignment : Fin n → BVSet.{u, v} 𝔹)
+     (x y : Fin n) :
+     truth (pairFormula φ x y) assignment boundAssignment =
+-      collectionFormulaValue φ assignment emptyBound
++      collectionFormulaValue φ assignment replacementSchemaEmptyBound
+         (boundAssignment x) (boundAssignment y) := by
+   unfold pairFormula
+   rw [BooleanValued.SetTheory.truth_relabel (𝔹 := 𝔹)]
+@@ -131,9 +138,9 @@
+     (φ : BoundedFormula α 2)
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+-    truth (replacementTotalFormula φ) assignment (Fin.snoc emptyBound a) =
++    truth (replacementTotalFormula φ) assignment (Fin.snoc replacementSchemaEmptyBound a) =
+       BVSet.replacementTotalValue a
+-        (collectionFormulaValue φ assignment emptyBound) := by
++        (collectionFormulaValue φ assignment replacementSchemaEmptyBound) := by
+   unfold replacementTotalFormula BVSet.replacementTotalValue
+   rw [BoundedFormula.truth_boundedForall_eq_boundedForall]
+   congr 1
+@@ -142,16 +149,16 @@
+   congr 1
+   funext y
+   exact truth_pairFormula φ assignment
+-    (Fin.snoc (Fin.snoc (Fin.snoc emptyBound a) x) y) 1 2
++    (Fin.snoc (Fin.snoc (Fin.snoc replacementSchemaEmptyBound a) x) y) 1 2
+ 
+ private theorem truth_replacementFunctionalFormula
+     (φ : BoundedFormula α 2)
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+     truth (replacementFunctionalFormula φ) assignment
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc replacementSchemaEmptyBound a) =
+       BVSet.replacementFunctionalValue a
+-        (collectionFormulaValue φ assignment emptyBound) := by
++        (collectionFormulaValue φ assignment replacementSchemaEmptyBound) := by
+   unfold replacementFunctionalFormula BVSet.replacementFunctionalValue
+   rw [BoundedFormula.truth_boundedForall_eq_boundedForall]
+   congr 1
+@@ -170,9 +177,9 @@
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+     truth (replacementAntecedentFormula φ) assignment
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc replacementSchemaEmptyBound a) =
+       BVSet.replacementAntecedentValue a
+-        (collectionFormulaValue φ assignment emptyBound) := by
++        (collectionFormulaValue φ assignment replacementSchemaEmptyBound) := by
+   unfold replacementAntecedentFormula BVSet.replacementAntecedentValue
+   rw [truth_inf, truth_replacementTotalFormula,
+     truth_replacementFunctionalFormula]
+@@ -182,13 +189,13 @@
+     (assignment : α → BVSet.{u, v} 𝔹)
+     (a : BVSet.{u, v} 𝔹) :
+     truth (replacementConclusionFormula φ) assignment
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc replacementSchemaEmptyBound a) =
+       ⨆ b : BVSet.{u, v} 𝔹, ⨅ y : BVSet.{u, v} 𝔹,
+         (BVSet.mem y b ⇨
+             BVSet.replacementRangeValue a
+-              (collectionFormulaValue φ assignment emptyBound) y) ⊓
++              (collectionFormulaValue φ assignment replacementSchemaEmptyBound) y) ⊓
+           (BVSet.replacementRangeValue a
+-              (collectionFormulaValue φ assignment emptyBound) y ⇨
++              (collectionFormulaValue φ assignment replacementSchemaEmptyBound) y ⇨
+             BVSet.mem y b) := by
+   unfold replacementConclusionFormula
+   simp only [exF, allF, iffFormula, truth_ex, truth_all, truth_iff]
+@@ -197,7 +204,7 @@
+   congr 1
+   funext y
+   let bounds : Fin 3 → BVSet.{u, v} 𝔹 :=
+-    Fin.snoc (Fin.snoc (Fin.snoc emptyBound a) b) y
++    Fin.snoc (Fin.snoc (Fin.snoc replacementSchemaEmptyBound a) b) y
+   have hmem :
+       truth (BoundedFormula.mem
+           (bvar (α := α) 2) (bvar (α := α) 1)) assignment bounds =
+@@ -207,7 +214,7 @@
+       truth (BoundedFormula.boundedExists
+           (bvar (α := α) 0) (pairFormula φ 3 2)) assignment bounds =
+         BVSet.replacementRangeValue a
+-          (collectionFormulaValue φ assignment emptyBound) y := by
++          (collectionFormulaValue φ assignment replacementSchemaEmptyBound) y := by
+     rw [BoundedFormula.truth_boundedExists_eq_boundedExists]
+     unfold BVSet.replacementRangeValue
+     congr 1
+@@ -223,13 +230,13 @@
+     formulaTruth (replacementInstance φ) assignment =
+       ⨅ a : BVSet.{u, v} 𝔹,
+         BVSet.replacementAntecedentValue a
+-            (collectionFormulaValue φ assignment emptyBound) ⇨
++            (collectionFormulaValue φ assignment replacementSchemaEmptyBound) ⇨
+           ⨆ b : BVSet.{u, v} 𝔹, ⨅ y : BVSet.{u, v} 𝔹,
+             (BVSet.mem y b ⇨
+                 BVSet.replacementRangeValue a
+-                  (collectionFormulaValue φ assignment emptyBound) y) ⊓
++                  (collectionFormulaValue φ assignment replacementSchemaEmptyBound) y) ⊓
+               (BVSet.replacementRangeValue a
+-                  (collectionFormulaValue φ assignment emptyBound) y ⇨
++                  (collectionFormulaValue φ assignment replacementSchemaEmptyBound) y ⇨
+                 BVSet.mem y b) := by
+   rw [formulaTruth_eq_truth]
+   simp only [replacementInstance, allF, truth_all, truth_imp]
+@@ -252,9 +259,9 @@
+   rw [le_himp_iff]
+   simpa only [top_inf_eq] using
+     BVSet.replacementAntecedent_le_exists_range a
+-      (collectionFormulaValue φ assignment emptyBound)
++      (collectionFormulaValue φ assignment replacementSchemaEmptyBound)
+       (fun x => truth_snoc_extensional_core φ assignment
+-        (Fin.snoc emptyBound x))
++        (Fin.snoc replacementSchemaEmptyBound x))
+ 
+ /-- Replacement is also top-valued on the separated carrier for every free
+ assignment obtained from raw parameters. -/
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Transfer.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Transfer.lean
+@@ -4,14 +4,18 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.LogicalSoundness
+-import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
+-import BooleanValuedAnalysis.SetTheory.ZF.SeparationSchema
+-import BooleanValuedAnalysis.SetTheory.ZF.PowersetAxiom
+-import BooleanValuedAnalysis.SetTheory.ZF.Infinity
+-import BooleanValuedAnalysis.SetTheory.ZF.Foundation
+-import BooleanValuedAnalysis.SetTheory.ZF.CollectionSchema
+-import BooleanValuedAnalysis.SetTheory.ZF.ReplacementSchema
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.LogicalSoundness
++public import BooleanValuedAnalysis.SetTheory.ZF.BasicAxioms
++public import BooleanValuedAnalysis.SetTheory.ZF.SeparationSchema
++public import BooleanValuedAnalysis.SetTheory.ZF.PowersetAxiom
++public import BooleanValuedAnalysis.SetTheory.ZF.Infinity
++public import BooleanValuedAnalysis.SetTheory.ZF.Foundation
++public import BooleanValuedAnalysis.SetTheory.ZF.CollectionSchema
++public import BooleanValuedAnalysis.SetTheory.ZF.ReplacementSchema
+ 
+ /-!
+ # Boolean-valued ZF theory and Transfer
+@@ -28,6 +32,8 @@
+ No Choice axiom, completeness result, new ZF axiom proof, or ascent interface is
+ introduced here.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/Choice.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/Choice.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Foundation
+-import Mathlib.SetTheory.Cardinal.Order
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.Foundation
++public import Mathlib.SetTheory.Cardinal.Order
+ 
+ /-!
+ # Boolean-valued Choice
+@@ -23,6 +27,8 @@
+ -/
+ 
+ noncomputable section
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/ZF/ChoiceAxiom.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZF/ChoiceAxiom.lean
+@@ -4,7 +4,11 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Choice
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.Choice
+ 
+ /-!
+ # First-order Axiom of Choice
+@@ -15,6 +19,8 @@
+ `BVSet.choiceValue`, whose top-valuedness is proved by the first-member
+ construction in `ZF.Choice`.
+ -/
++
++public section
+ 
+ universe u v
+ 
+@@ -131,14 +137,14 @@
+ 
+ variable {𝔹 : Type v} [CompleteBooleanAlgebra 𝔹]
+ 
+-private def emptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
++def choiceAxiomEmptyBound : Fin 0 → BVSet.{u, v} 𝔹 :=
+   fun i => Fin.elim0 i
+ 
+ private theorem sentenceTruth_eq_truth (φ : Sentence) :
+     sentenceTruth.{u, v} (𝔹 := 𝔹) φ =
+       truth φ
+         (show Empty → BVSet.{u, v} 𝔹 from fun x => nomatch x)
+-        emptyBound := by
++        choiceAxiomEmptyBound := by
+   unfold sentenceTruth formulaTruth BooleanValued.FirstOrder.Formula.truth truth
+   rfl
+ 
+@@ -146,7 +152,7 @@
+     (a : BVSet.{u, v} 𝔹) :
+     truth choiceFamilyNonemptyBody
+         (show Empty → BVSet.{u, v} 𝔹 from fun x => nomatch x)
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc choiceAxiomEmptyBound a) =
+       BVSet.choiceFamilyNonemptyValue a := by
+   unfold choiceFamilyNonemptyBody BVSet.choiceFamilyNonemptyValue
+   rw [BoundedFormula.truth_boundedForall_eq_boundedForall]
+@@ -158,7 +164,7 @@
+     (a : BVSet.{u, v} 𝔹) :
+     truth choiceFamilyDisjointBody
+         (show Empty → BVSet.{u, v} 𝔹 from fun x => nomatch x)
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc choiceAxiomEmptyBound a) =
+       BVSet.choiceFamilyDisjointValue a := by
+   unfold choiceFamilyDisjointBody BVSet.choiceFamilyDisjointValue
+   rw [BoundedFormula.truth_boundedForall_eq_boundedForall]
+@@ -175,7 +181,7 @@
+     (a : BVSet.{u, v} 𝔹) :
+     truth choiceConclusionBody
+         (show Empty → BVSet.{u, v} 𝔹 from fun x => nomatch x)
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc choiceAxiomEmptyBound a) =
+       ⨆ c : BVSet.{u, v} 𝔹, BVSet.choiceSetValue a c := by
+   unfold choiceConclusionBody
+   simp only [exF, truth_ex]
+@@ -195,7 +201,7 @@
+     (a : BVSet.{u, v} 𝔹) :
+     truth choiceBody
+         (show Empty → BVSet.{u, v} 𝔹 from fun x => nomatch x)
+-        (Fin.snoc emptyBound a) =
++        (Fin.snoc choiceAxiomEmptyBound a) =
+       BVSet.choiceValue a := by
+   simp only [choiceBody, truth_imp, truth_inf, BVSet.choiceValue,
+     BVSet.choiceAntecedentValue]
+--- a/BooleanValuedAnalysis/SetTheory/ZFC/Transfer.lean
++++ b/BooleanValuedAnalysis/SetTheory/ZFC/Transfer.lean
+@@ -4,8 +4,12 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.SetTheory.ZF.Transfer
+-import BooleanValuedAnalysis.SetTheory.ZF.ChoiceAxiom
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.SetTheory.ZF.Transfer
++public import BooleanValuedAnalysis.SetTheory.ZF.ChoiceAxiom
+ 
+ /-!
+ # Boolean-valued ZFC theory and Transfer
+@@ -15,6 +19,8 @@
+ theory whose members are either members of `ZF.theory` or the M021 first-order
+ Choice sentence.
+ -/
++
++@[expose] public section
+ 
+ universe u v
+ 
+--- a/BooleanValuedAnalysis/SetTheory/Ground.lean
++++ b/BooleanValuedAnalysis/SetTheory/Ground.lean
+@@ -4,11 +4,15 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.FirstOrder.Extensional
+-import BooleanValuedAnalysis.FirstOrder.Lift
+-import BooleanValuedAnalysis.Formula
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
+-import Mathlib.SetTheory.ZFC.PSet
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.FirstOrder.Extensional
++public import BooleanValuedAnalysis.FirstOrder.Lift
++public import BooleanValuedAnalysis.Formula
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifier
++public import Mathlib.SetTheory.ZFC.PSet
+ 
+ /-!
+ # Ground-model semantics for pure set theory
+@@ -18,6 +22,8 @@
+ ordinary propositions. The resulting semantics is the ground side of M007
+ standard-name absoluteness.
+ -/
++
++@[expose] public section
+ 
+ universe u w
+ 
+--- a/BooleanValuedAnalysis/SetTheory/Delta0.lean
++++ b/BooleanValuedAnalysis/SetTheory/Delta0.lean
+@@ -4,10 +4,14 @@
+ Authors: Steven Sabean
+ -/
+ 
+-import BooleanValuedAnalysis.Canonical
+-import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
+-import BooleanValuedAnalysis.SetTheory.Ground
+-import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
++module
++
++/- Adapted to Lean 4.36 with public module imports and a minimal tactic dependency. -/
++
++public import BooleanValuedAnalysis.Canonical
++public import BooleanValuedAnalysis.SetTheory.BoundedQuantifierSemantics
++public import BooleanValuedAnalysis.SetTheory.Ground
++public import BooleanValuedAnalysis.SetTheory.SeparatedSemantics
+ 
+ /-!
+ # Delta-zero standard-name absoluteness
+@@ -17,6 +21,8 @@
+ is exactly classical ground truth, embedded as `⊤` or `⊥` in the coefficient
+ Boolean algebra.
+ -/
++
++@[expose] public section
+ 
+ universe u v w x
+ 

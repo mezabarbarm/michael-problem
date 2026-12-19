@@ -4,7 +4,7 @@
 
 [![Download PDF](.github/assets/download-pdf.svg)](https://github.com/mezabarbarm/michael-problem/raw/refs/heads/main/michael.pdf)
 
-[Read the manuscript](michael.pdf) · [LaTeX source](michael.tex) · [Lean certificate](certificado-lean-michael.zip)
+[Read the manuscript](michael.pdf) · [LaTeX source](michael.tex) · [Lean formalization](lean/)
 
 **Working draft, December 2026.**
 
@@ -26,6 +26,14 @@ As soon as Astra 6.3 became available, we gave it the earlier work. After about 
 
 We think the argument is ready for other people to read. Before submitting the paper to arXiv, we plan to simplify the proof where we can and make the exposition easier to follow. We will also substantially expand the bibliography and take particular care to cite earlier work accurately and give proper credit.
 
+## Lean formalization
+
+Start with [Theorem 1.1](lean/Michael/Article/Main.lean) or the [independence statements](lean/Michael/Model/GroundMichaelIndependence.lean). The [Lean guide](lean/README.md) maps the proof to the source files and explains how to reproduce the checks.
+
 ## Building the paper
 
-Run `pdflatex -halt-on-error michael.tex` twice from the repository root. The references are included in the source. The PDF linked above is the checked-in reading copy. For the PDF built from a particular commit, open its successful Actions run and download the `michael` artifact.
+Run `pdflatex -halt-on-error michael.tex` twice from the repository root. The references are included in the source.
+
+## License
+
+The manuscript and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our Lean formalization and scripts are released under the [MIT License](LICENSE). The [BooleanValuedAnalysis sources](lean/vendor/BVA/) retain their [Apache 2.0 license](lean/vendor/BVA/LICENSE).

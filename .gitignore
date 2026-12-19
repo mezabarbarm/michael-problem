@@ -6,3 +6,7 @@
 *.fdb_latexmk
 desktop.ini
 .DS_Store
+/michael.pdf
+/build/
+/lean/.lake/
+/lean/__pycache__/

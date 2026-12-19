@@ -1,32 +1,77 @@
-name: Build manuscript
+name: Publish manuscript
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
+
+permissions: {}
+
+concurrency:
+  group: paper-pages
+  cancel-in-progress: false
+
 jobs:
-  pdf:
-    runs-on: ubuntu-latest
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mezabarbarm/michael-problem' && !github.event.repository.private
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
       - name: Install TeX Live
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern
-      - name: Compile and check references
+
+      - name: Compile the manuscript and check references
         run: |
-          mkdir build
+          mkdir -p "$RUNNER_TEMP/paper" "$RUNNER_TEMP/site"
+          cp michael.tex "$RUNNER_TEMP/paper/"
+          cd "$RUNNER_TEMP/paper"
           for pass in 1 2; do
-            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build michael.tex
+            pdflatex -no-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode michael.tex
           done
-          if grep -Eq 'There were undefined references|multiply defined labels' build/michael.log; then exit 1; fi
-      - uses: actions/upload-artifact@v4
+          test -s michael.pdf
+          if grep -Eq 'There were undefined references|There were multiply-defined labels|Rerun to get cross-references right' michael.log; then
+            echo "::error::Unresolved cross-references or duplicate labels in michael.tex"
+            exit 1
+          fi
+          cp michael.pdf "$RUNNER_TEMP/site/"
+          cp "$GITHUB_WORKSPACE/.github/pages/index.html" "$RUNNER_TEMP/site/"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          name: michael
-          path: build/michael.pdf
-          if-no-files-found: error
-          retention-days: 14
+          path: ${{ runner.temp }}/site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}michael.pdf
+    steps:
+      - name: Check that this commit is still current
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$GITHUB_SHA" == "$latest" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to GitHub Pages
+        if: steps.head.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
